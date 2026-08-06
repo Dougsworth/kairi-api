@@ -35,6 +35,26 @@ await step('vendors list', async () => {
   return j;
 });
 
+const chat = await step('Kairi chat (AI — may take a minute)', async () => {
+  const r = await fetch(`${BASE}/v1/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: 'i love surfing, beach yoga, paddle boarding and fresh seafood' }),
+  });
+  const j = await json(r);
+  if (!r.ok || !j.reply) throw new Error(JSON.stringify(j).slice(0, 300));
+  return j;
+});
+console.log(`   Kairi: "${chat.reply.slice(0, 80)}..."`);
+console.log(`   vibe=${chat.vibe} | pins=${chat.places.map((p: any) => p.name).join(', ') || 'none yet'} | actions=${chat.suggestedActions.join(',')}`);
+
+await step('places registry', async () => {
+  const r = await fetch(`${BASE}/v1/places`);
+  const j = await json(r);
+  if (!r.ok || !j.places?.[0]?.coords?.latitude) throw new Error('places missing coords');
+  return j;
+});
+
 await step('dead link rejected (422)', async () => {
   const r = await fetch(`${BASE}/v1/extract`, {
     method: 'POST',

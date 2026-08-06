@@ -282,24 +282,222 @@ export const openapiSpec = {
   },
   servers: [{ url: 'http://localhost:8787', description: 'Local dev' }],
   tags: [
-    { name: 'Itineraries', description: 'The core flow: reel URL in → saved, shareable trip plan out.' },
+    { name: 'Kairi Chat', description: 'Talk to Kairi — she reads your vibe, pins matching places on the map, and suggests what to do next.' },
+    { name: 'Itineraries', description: 'The core flow: reel URL (or chat interests) in → saved, shareable trip plan out.' },
     { name: 'Vendors', description: "The local vendor marketplace — Kairi's differentiator. Browse, register, and send booking enquiries." },
     { name: 'Reels', description: 'Read a social post without spending AI credits — useful for previews and validation.' },
     { name: 'System', description: 'Health & discovery.' },
   ],
   paths: {
+    '/v1/chat': {
+      post: {
+        tags: ['Kairi Chat'],
+        summary: 'Talk to Kairi',
+        description: [
+          'Send what the traveller says (plus prior turns as `history`) and Kairi replies in character — spotting the pattern in their interests, naming their vibe, pinning **registry places with real map coordinates**, and suggesting the next step.',
+          '',
+          '`suggestedActions` tells your UI what buttons to show:',
+          '- `plan_itinerary` → call `POST /v1/plan` with `{"interests": "<the vibe + interests>"}`',
+          '- `find_guides` → the response already includes matching `guides` from the vendor registry',
+          '- `keep_chatting` → Kairi asked a follow-up; keep the conversation going',
+          '',
+          'The client keeps the conversation — resend prior turns in `history` (last 10 are used).',
+        ].join('\n'),
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['message'],
+                properties: {
+                  message: { type: 'string', maxLength: 2000 },
+                  history: {
+                    type: 'array',
+                    maxItems: 30,
+                    items: {
+                      type: 'object',
+                      properties: {
+                        role: { type: 'string', enum: ['user', 'kairi'] },
+                        text: { type: 'string' },
+                      },
+                    },
+                  },
+                },
+              },
+              example: {
+                message: 'hey! i love surfing, yoga on the beach, paddle boarding... anything in the water. also obsessed with fresh seafood',
+                history: [],
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            description: "Kairi's reply + structured extras for the UI",
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    reply: { type: 'string', description: "Kairi's conversational reply — render in the chat" },
+                    vibe: { type: 'string', nullable: true, description: 'One-phrase read of the traveller, once Kairi has one' },
+                    interests: { type: 'array', items: { type: 'string' } },
+                    places: {
+                      type: 'array',
+                      description: 'Registry places matching their interests — pin these on the map',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          id: { type: 'string' },
+                          name: { type: 'string' },
+                          parish: { type: 'string' },
+                          tags: { type: 'array', items: { type: 'string' } },
+                          vibe: { type: 'string' },
+                          bestTime: { type: 'string' },
+                          coords: {
+                            type: 'object',
+                            properties: {
+                              latitude: { type: 'number' },
+                              longitude: { type: 'number' },
+                            },
+                          },
+                          why: { type: 'string', description: 'Why this place fits what they said' },
+                        },
+                      },
+                    },
+                    suggestedActions: {
+                      type: 'array',
+                      items: { type: 'string', enum: ['plan_itinerary', 'find_guides', 'keep_chatting'] },
+                    },
+                    guides: {
+                      type: 'array',
+                      description: 'Populated when suggestedActions includes find_guides',
+                      items: vendorSchema,
+                    },
+                  },
+                },
+                example: {
+                  reply:
+                    "Ah, I see someone who needs that blue ocean energy in their life! 🌊 You basically need a beach that can keep up with your adventurous spirit — and a seafood spot that serves the catch of the day. Tell me, are you more of a 'quiet cove at sunrise' or 'active beach town with a buzz' kind of traveler?",
+                  vibe: 'Ocean enthusiast with an active soul',
+                  interests: ['surfing', 'yoga', 'paddleboarding', 'fresh seafood'],
+                  places: [
+                    {
+                      id: 'frenchmans-cove',
+                      name: "Frenchman's Cove",
+                      parish: 'Portland',
+                      tags: ['Beach', 'Nature', 'Wellness'],
+                      vibe: 'Quiet · Romantic · Untouched',
+                      bestTime: 'Midweek afternoons',
+                      coords: { latitude: 18.1747, longitude: -76.3856 },
+                      why: "Perfect for peaceful beach yoga and paddleboarding in calm, crystal waters — Portland's best-kept secret.",
+                    },
+                  ],
+                  suggestedActions: ['keep_chatting'],
+                  guides: [],
+                },
+              },
+            },
+          },
+          '400': {
+            description: 'Empty message',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Say something to Kairi first.' } } },
+          },
+          '429': {
+            description: 'More than 20 chat turns/min from one IP',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Too many requests — slow down a little.' } } },
+          },
+          '502': {
+            description: 'AI failed',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Kairi got tongue-tied — try again.' } } },
+          },
+        },
+      },
+    },
+    '/v1/places': {
+      get: {
+        tags: ['Kairi Chat'],
+        summary: 'All mappable places',
+        description: 'The curated place registry with real coordinates — everything Kairi can pin. Useful for rendering the full map layer.',
+        responses: {
+          '200': {
+            description: 'Curated places',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    places: {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          id: { type: 'string' },
+                          name: { type: 'string' },
+                          parish: { type: 'string' },
+                          tags: { type: 'array', items: { type: 'string' } },
+                          vibe: { type: 'string' },
+                          bestTime: { type: 'string' },
+                          coords: {
+                            type: 'object',
+                            properties: { latitude: { type: 'number' }, longitude: { type: 'number' } },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+                example: {
+                  places: [
+                    {
+                      id: 'blue-lagoon',
+                      name: 'Blue Lagoon',
+                      parish: 'Portland',
+                      tags: ['Nature', 'Adventure', 'Beach'],
+                      vibe: 'Serene · Photogenic · Local favourite',
+                      bestTime: 'Morning, before cruise crowds',
+                      coords: { latitude: 18.1723, longitude: -76.4046 },
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        },
+      },
+    },
     '/v1/plan': {
       post: {
         tags: ['Itineraries'],
-        summary: 'Paste a reel → get a trip plan',
+        summary: 'Get a trip plan (from a reel or from chat)',
         description: [
-          '**The main endpoint.** Give it a TikTok URL; it reads the reel (caption, hashtags, creator), builds a day-by-day Jamaica itinerary around what the reel is actually about, and matches 3–5 vendors from the registry with a reason tied to a specific day.',
+          '**The main endpoint.** Two ways in:',
+          '- `{"url": ...}` — a TikTok link: reads the reel (caption, hashtags, creator) and builds the plan around what the reel is actually about. Hashtags are weighted **above** caption text for location signal — `#strauncastle` is more precise than "would go again 😭".',
+          '- `{"interests": ...}` — free text from the Kairi chat (the vibe + interests she extracted): builds the plan around the traveller instead of a reel. Use this when `POST /v1/chat` suggests `plan_itinerary`.',
           '',
-          'Hashtags are weighted **above** caption text for location signal — `#strauncastle` is more precise than "would go again 😭".',
-          '',
-          'Slow by nature (20–60s of AI generation) — show a loader. The result is saved; keep `itinerary.id` for shareable links.',
+          'Either way it matches 3–5 vendors from the registry with a reason tied to a specific day. Slow by nature (20–60s of AI generation) — show a loader. The result is saved; keep `itinerary.id` for shareable links.',
         ].join('\n'),
-        requestBody: urlRequestBody,
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: {
+                  url: { type: 'string', description: 'A TikTok link (short share links fine). Provide this OR interests.' },
+                  interests: { type: 'string', maxLength: 2000, description: 'Free text describing the traveller — usually the vibe + interests from the Kairi chat.' },
+                },
+              },
+              examples: {
+                'from a reel': { value: { url: EXAMPLE_REEL_URL } },
+                'from the Kairi chat': {
+                  value: { interests: 'restorative ocean escape: surfing, sunrise beach yoga, paddle boarding, fresh seafood, quiet coves' },
+                },
+              },
+            },
+          },
+        },
         responses: {
           '200': {
             description: 'The generated plan + matched vendors',

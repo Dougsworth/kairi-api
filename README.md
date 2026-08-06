@@ -25,8 +25,10 @@ npm run smoke          # end-to-end test incl. a real reel + AI plan
 | Method | Path | What it does |
 |---|---|---|
 | GET | `/health` | Liveness + which AI providers are configured |
+| POST | `/v1/chat` | `{message, history?}` → chat with Kairi: reply in character, vibe, interests, map pins (real coords), suggested next actions |
+| GET | `/v1/places` | Curated place registry with map coordinates — everything Kairi can pin |
 | POST | `/v1/extract` | `{url}` → reel metadata (caption, author, hashtags, thumbnail). 422 on dead/private links |
-| POST | `/v1/plan` | `{url}` → extract + AI itinerary + 3-5 matched vendors. Saved with a shareable id |
+| POST | `/v1/plan` | `{url}` (reel) or `{interests}` (from chat) → AI itinerary + 3-5 matched vendors. Saved with a shareable id |
 | GET | `/v1/itineraries` | Recent plans (`?limit=`) |
 | GET | `/v1/itineraries/:id` | One plan by id — powers shareable links |
 | GET | `/v1/vendors` | Vendor directory (`?type=guide|food|stay|transport|attraction|craft`, `?parish=`) |

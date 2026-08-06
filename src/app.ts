@@ -6,6 +6,8 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { DeadLinkError, UpstreamError, scrapePost } from './lib/scrape.js';
 import { PlannerError, generateItinerary } from './lib/planner.js';
+import { chatWithKairi, guidesForInterests } from './lib/kairi.js';
+import { places } from './data/places.seed.js';
 import { rateLimit } from './lib/rateLimit.js';
 import { store } from './lib/store.js';
 import type { Vendor } from './types.js';
@@ -42,8 +44,10 @@ app.get('/', (c) =>
     openapi: '/openapi.json',
     endpoints: {
       'GET /health': 'liveness',
+      'POST /v1/chat': '{message, history?} → chat with Kairi: reply, vibe, interests, map pins, next actions',
+      'GET /v1/places': 'curated places with map coordinates',
       'POST /v1/extract': '{url} → reel metadata (caption, author, hashtags, thumbnail)',
-      'POST /v1/plan': '{url} → AI itinerary + matched local vendors (saved, shareable)',
+      'POST /v1/plan': '{url} or {interests} → AI itinerary + matched local vendors (saved, shareable)',
       'GET /v1/itineraries': 'recent plans',
       'GET /v1/itineraries/:id': 'one plan by id',
       'GET /v1/vendors': 'local vendor directory (?type=&parish=)',
@@ -93,12 +97,19 @@ app.post('/v1/extract', rateLimit('extract', 30), async (c) => {
 
 // ---- Plan ------------------------------------------------------------------
 
+const planBody = z
+  .object({
+    url: z.string().min(8).optional(),
+    interests: z.string().min(3).max(2000).optional(),
+  })
+  .refine((b) => b.url || b.interests, { message: 'Send a reel url, or interests text from the Kairi chat.' });
+
 app.post('/v1/plan', rateLimit('plan', 10), async (c) => {
-  const parsed = urlBody.safeParse(await c.req.json().catch(() => ({})));
+  const parsed = planBody.safeParse(await c.req.json().catch(() => ({})));
   if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
 
-  const post = await scrapePost(parsed.data.url);
-  const itinerary = await generateItinerary(post);
+  const post = parsed.data.url ? await scrapePost(parsed.data.url) : undefined;
+  const itinerary = await generateItinerary({ post, interests: parsed.data.interests });
   const vendors = itinerary.vendorMatches
     .map((m) => {
       const v = store.getVendor(m.vendorId);
@@ -108,6 +119,32 @@ app.post('/v1/plan', rateLimit('plan', 10), async (c) => {
 
   return c.json({ itinerary, vendors });
 });
+
+// ---- Kairi chat ------------------------------------------------------------
+
+const chatBody = z.object({
+  message: z.string().min(1, 'Say something to Kairi first.').max(2000),
+  history: z
+    .array(z.object({ role: z.enum(['user', 'kairi']), text: z.string().max(2000) }))
+    .max(30)
+    .optional(),
+});
+
+app.post('/v1/chat', rateLimit('chat', 20), async (c) => {
+  const parsed = chatBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
+
+  const result = await chatWithKairi(parsed.data.message, parsed.data.history);
+
+  // When Kairi suggests finding guides, attach ones near the pinned places.
+  const guides = result.suggestedActions.includes('find_guides')
+    ? guidesForInterests(result.places.map((p) => p.parish))
+    : [];
+
+  return c.json({ ...result, guides });
+});
+
+app.get('/v1/places', (c) => c.json({ places }));
 
 // ---- Itineraries -----------------------------------------------------------
 
