@@ -48,8 +48,16 @@ export async function chatWithKairi(message: string, history: ChatTurn[] = []): 
     { role: 'user', content: message },
   ];
 
-  const text = await callMiniMax(messages, 2048);
-  const raw = extractJson<RawChat>(text);
+  // Chat replies are short, but M2's thinking varies — retry once with more room.
+  let raw: RawChat;
+  try {
+    const text = await callMiniMax(messages, 3072);
+    raw = extractJson<RawChat>(text);
+  } catch (err) {
+    if (!(err instanceof PlannerError)) throw err;
+    const text = await callMiniMax(messages, 6144);
+    raw = extractJson<RawChat>(text);
+  }
 
   if (typeof raw.reply !== 'string' || !raw.reply.trim()) {
     throw new PlannerError('Kairi got tongue-tied — try again.');

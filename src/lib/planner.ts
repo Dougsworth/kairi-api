@@ -35,10 +35,11 @@ function buildPrompt(post: ScrapedPost, vendors: Vendor[]): string {
     post.locationHints.length ? `Detected location hints: ${post.locationHints.join(', ')}` : null,
     '',
     'Guidelines:',
-    '- Choose a realistic day count (3-7). Honour any day count implied by the reel; default to 4-5.',
-    '- Keep travel geographically sensible across Jamaica; name real places, beaches, falls, and food spots.',
+    '- 3-5 days (default 4). Keep travel geographically sensible across Jamaica; name real places.',
     '- If the reel wants quiet/uncrowded vibes, plan around crowds (weekday mornings, lesser-known alternatives).',
-    '- morning/afternoon/evening are short activity phrases; tips are genuinely local (timing, what to order, transport).',
+    '- BE FAST AND CONCISE: morning/afternoon/evening max 10 words each; tips max 14 words; description max 25 words. Do not overthink — a good plan now beats a perfect plan later.',
+    '',
+    'Destination check: reelDestination = the place shown IN THE REEL ITSELF, judged only from its caption and hashtags above — NOT the destination of your itinerary (which is always Jamaica). A reel tagged #santorini #greece → reelDestination "Santorini, Greece". A reel about Jamaica → "Jamaica". If the reel is about somewhere else, still build the Jamaica itinerary that delivers the same vibe and experiences — translate the dream, don\'t reject it.',
     '',
     'Vendor matching — this is core to Kairi, do not skip:',
     'From the directory below, pick 3-5 vendors that genuinely fit this itinerary (right parish, right activity). For each, write a one-sentence reason tied to a specific day or activity in YOUR plan. Use only ids from the directory.',
@@ -47,7 +48,7 @@ function buildPrompt(post: ScrapedPost, vendors: Vendor[]): string {
     vendorDirectoryBlock(vendors),
     '',
     'Respond with ONLY a JSON object (no markdown fences, no prose) matching exactly this shape:',
-    '{"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
+    '{"reelDestination":string,"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
     `tags must only use values from: ${VALID_TAGS.join(', ')}`,
   ]
     .filter(Boolean)
@@ -63,10 +64,9 @@ function buildInterestsPrompt(interests: string, vendors: Vendor[]): string {
     `"${interests}"`,
     '',
     'Guidelines:',
-    '- Choose a realistic day count (3-7); default to 4-5.',
-    '- Keep travel geographically sensible across Jamaica; name real places, beaches, falls, and food spots.',
+    '- 3-5 days (default 4). Keep travel geographically sensible across Jamaica; name real places.',
     '- Shape every day around their stated interests and vibe.',
-    '- morning/afternoon/evening are short activity phrases; tips are genuinely local (timing, what to order, transport).',
+    '- BE FAST AND CONCISE: morning/afternoon/evening max 10 words each; tips max 14 words; description max 25 words. Do not overthink — a good plan now beats a perfect plan later.',
     '',
     'Vendor matching — this is core to Kairi, do not skip:',
     'From the directory below, pick 3-5 vendors that genuinely fit this itinerary (right parish, right activity). For each, write a one-sentence reason tied to a specific day or activity in YOUR plan. Use only ids from the directory.',
@@ -81,6 +81,7 @@ function buildInterestsPrompt(interests: string, vendors: Vendor[]): string {
 }
 
 type RawPlan = {
+  reelDestination?: string;
   title: string;
   days: number;
   tags: string[];
@@ -118,9 +119,21 @@ export async function callMiniMax(
   if (json?.base_resp?.status_code && json.base_resp.status_code !== 0) {
     throw new PlannerError(`MiniMax error ${json.base_resp.status_code}: ${json.base_resp.status_msg}`);
   }
+  // M2 thinks before answering; if it hits the token cap the JSON is cut off.
+  if (json?.choices?.[0]?.finish_reason === 'length') {
+    throw new TruncatedError();
+  }
   const rawText: string = json?.choices?.[0]?.message?.content ?? '';
   // MiniMax-M2 emits <think>...</think> reasoning before the answer — drop it.
   return rawText.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+}
+
+/** The model ran out of output tokens mid-answer — retry with a bigger budget. */
+export class TruncatedError extends PlannerError {
+  constructor() {
+    super('AI response was cut short — try again.');
+    this.name = 'TruncatedError';
+  }
 }
 
 /** Extract and parse the first JSON object from model output (may be fenced or have preamble). */
@@ -136,8 +149,19 @@ export function extractJson<T>(text: string): T {
 
 async function planWithMiniMax(post: ScrapedPost | null, interests: string | null, vendors: Vendor[]): Promise<RawPlan> {
   const prompt = post ? buildPrompt(post, vendors) : buildInterestsPrompt(interests ?? '', vendors);
-  const text = await callMiniMax([{ role: 'user', content: prompt }]);
-  const plan = extractJson<RawPlan>(text);
+
+  // M2's thinking counts against max_tokens and its length varies run to run —
+  // a long think can truncate the plan JSON. Retry once with a bigger budget.
+  let plan: RawPlan;
+  try {
+    const text = await callMiniMax([{ role: 'user', content: prompt }], 16384);
+    plan = extractJson<RawPlan>(text);
+  } catch (err) {
+    if (!(err instanceof PlannerError)) throw err;
+    console.warn('Plan attempt 1 failed, retrying with larger budget:', err.message);
+    const text = await callMiniMax([{ role: 'user', content: prompt }], 24576);
+    plan = extractJson<RawPlan>(text);
+  }
 
   if (!plan.title || !Array.isArray(plan.schedule) || plan.schedule.length === 0) {
     throw new PlannerError('AI returned an incomplete plan — try again.');

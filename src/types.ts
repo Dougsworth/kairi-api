@@ -28,6 +28,8 @@ export type VendorMatch = {
 
 export type Itinerary = {
   id: string;
+  /** What the source reel is actually about (e.g. "Santorini, Greece") — lets the UI say "we built you the Jamaica version of this vibe". */
+  reelDestination?: string;
   title: string;
   days: number;
   tags: string[];
