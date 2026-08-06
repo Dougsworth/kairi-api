@@ -15,6 +15,8 @@ export type ItineraryDay = {
   day: number;
   title: string;
   location: string;
+  /** Approximate coordinates of the day's main location — powers map pins for any destination. */
+  coords?: { latitude: number; longitude: number };
   morning: string;
   afternoon: string;
   evening: string;

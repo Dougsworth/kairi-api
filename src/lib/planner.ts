@@ -24,9 +24,9 @@ function vendorDirectoryBlock(vendors: Vendor[]): string {
 
 function buildPrompt(post: ScrapedPost, vendors: Vendor[]): string {
   return [
-    'You are the trip planner behind Kairi, an app that turns Caribbean travel reels into real, followable Jamaica itineraries — and connects travellers to small local vendors with little or no digital presence.',
+    'You are the trip planner behind Kairi, an app that turns travel reels into real, followable itineraries — and connects travellers to small local vendors with little or no digital presence.',
     '',
-    `Build a day-by-day Jamaica itinerary inspired by this ${post.platform} post:`,
+    `Build a day-by-day itinerary for the EXACT destination this ${post.platform} post is about:`,
     post.hashtags.length
       ? `Hashtags (strongest location & vibe signal — weight these above the caption): ${post.hashtags.map((h) => `#${h}`).join(' ')}`
       : null,
@@ -35,20 +35,19 @@ function buildPrompt(post: ScrapedPost, vendors: Vendor[]): string {
     post.locationHints.length ? `Detected location hints: ${post.locationHints.join(', ')}` : null,
     '',
     'Guidelines:',
-    '- 3-5 days (default 4). Keep travel geographically sensible across Jamaica; name real places.',
+    '- reelDestination = the place the reel is about (e.g. "Santorini, Greece" or "Jamaica"). Plan THAT destination — the trip the viewer just fell in love with, not a substitute.',
+    '- 3-5 days (default 4). Keep travel geographically sensible; name real places, beaches, viewpoints, food spots.',
     '- If the reel wants quiet/uncrowded vibes, plan around crowds (weekday mornings, lesser-known alternatives).',
+    '- Each day: coords = approximate {latitude, longitude} of that day\'s main location, for map pins.',
     '- BE FAST AND CONCISE: morning/afternoon/evening max 10 words each; tips max 14 words; description max 25 words. Do not overthink — a good plan now beats a perfect plan later.',
     '',
-    'Destination check: reelDestination = the place shown IN THE REEL ITSELF, judged only from its caption and hashtags above — NOT the destination of your itinerary (which is always Jamaica). A reel tagged #santorini #greece → reelDestination "Santorini, Greece". A reel about Jamaica → "Jamaica". If the reel is about somewhere else, still build the Jamaica itinerary that delivers the same vibe and experiences — translate the dream, don\'t reject it.',
+    'Vendor matching: ONLY if the destination is in Jamaica, pick 3-5 vendors from the directory below that genuinely fit (right parish, right activity), each with a one-sentence reason tied to a specific day. Use only ids from the directory. For any non-Jamaica destination, vendorMatches must be [].',
     '',
-    'Vendor matching — this is core to Kairi, do not skip:',
-    'From the directory below, pick 3-5 vendors that genuinely fit this itinerary (right parish, right activity). For each, write a one-sentence reason tied to a specific day or activity in YOUR plan. Use only ids from the directory.',
-    '',
-    'VENDOR DIRECTORY:',
+    'VENDOR DIRECTORY (Jamaica):',
     vendorDirectoryBlock(vendors),
     '',
     'Respond with ONLY a JSON object (no markdown fences, no prose) matching exactly this shape:',
-    '{"reelDestination":string,"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
+    '{"reelDestination":string,"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"coords":{"latitude":number,"longitude":number},"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
     `tags must only use values from: ${VALID_TAGS.join(', ')}`,
   ]
     .filter(Boolean)
@@ -74,8 +73,10 @@ function buildInterestsPrompt(interests: string, vendors: Vendor[]): string {
     'VENDOR DIRECTORY:',
     vendorDirectoryBlock(vendors),
     '',
+    'Each day: coords = approximate {latitude, longitude} of that day\'s main location, for map pins.',
+    '',
     'Respond with ONLY a JSON object (no markdown fences, no prose) matching exactly this shape:',
-    '{"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
+    '{"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"coords":{"latitude":number,"longitude":number},"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
     `tags must only use values from: ${VALID_TAGS.join(', ')}`,
   ].join('\n');
 }
