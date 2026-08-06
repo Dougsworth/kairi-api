@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
+import { openapiSpec } from './openapi.js';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { DeadLinkError, UpstreamError, scrapePost } from './lib/scrape.js';
@@ -12,6 +13,18 @@ import type { Vendor } from './types.js';
 export const app = new Hono();
 
 app.use('*', logger());
+
+// Pretty-print every JSON response — nicer to read in curl and the browser.
+app.use('*', async (c, next) => {
+  await next();
+  if (c.res.headers.get('content-type')?.includes('application/json')) {
+    const body = await c.res.clone().json().catch(() => null);
+    if (body !== null) {
+      c.res = new Response(JSON.stringify(body, null, 2) + '\n', c.res);
+      c.res.headers.set('content-type', 'application/json; charset=utf-8');
+    }
+  }
+});
 app.use(
   '*',
   cors({
@@ -25,6 +38,8 @@ app.get('/', (c) =>
   c.json({
     name: 'kairi-api',
     tagline: 'See it. Paste it. Go.',
+    docs: 'Open /docs in a browser for interactive API documentation.',
+    openapi: '/openapi.json',
     endpoints: {
       'GET /health': 'liveness',
       'POST /v1/extract': '{url} → reel metadata (caption, author, hashtags, thumbnail)',
@@ -36,6 +51,24 @@ app.get('/', (c) =>
       'POST /v1/vendors/:id/contact': 'send a booking enquiry to a vendor',
     },
   })
+);
+
+app.get('/openapi.json', (c) => c.json(openapiSpec));
+
+// Interactive docs — Swagger-style UI rendered from /openapi.json.
+app.get('/docs', (c) =>
+  c.html(`<!doctype html>
+<html>
+  <head>
+    <title>Kairi API — Docs</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <script id="api-reference" data-url="/openapi.json"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+  </body>
+</html>`)
 );
 
 app.get('/health', (c) =>

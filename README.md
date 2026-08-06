@@ -18,6 +18,8 @@ npm run dev            # http://localhost:8787
 npm run smoke          # end-to-end test incl. a real reel + AI plan
 ```
 
+**Interactive docs: open [http://localhost:8787/docs](http://localhost:8787/docs)** — a Swagger-style UI with every endpoint, schema, example, and a built-in request tester. The raw OpenAPI 3.0 spec lives at `/openapi.json` (importable into Postman/Insomnia). All JSON responses are pretty-printed.
+
 ## API
 
 | Method | Path | What it does |
