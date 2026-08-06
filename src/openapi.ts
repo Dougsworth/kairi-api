@@ -1,20 +1,147 @@
 /** Hand-maintained OpenAPI 3.0 spec — served at /openapi.json, rendered at /docs. */
 
+// ---------------------------------------------------------------------------
+// One realistic example thread runs through the whole doc: the real Strawn
+// Castle reel → the plan it produces → the vendors it matches → a booking.
+// ---------------------------------------------------------------------------
+
+const EXAMPLE_REEL_URL = 'https://vt.tiktok.com/ZS4CFS4pd/';
+
+const examplePost = {
+  platform: 'tiktok',
+  url: EXAMPLE_REEL_URL,
+  caption: 'Would definitely go again with minimal people 😭 #strauncastle #placestovisit #traveljamaica',
+  author: 'itsbrialicia',
+  hashtags: ['strauncastle', 'placestovisit', 'traveljamaica'],
+  locationHints: ['Jamaica'],
+  thumbnailUrl: 'https://p16-sign.tiktokcdn-us.com/obj/tos-useast5-p-0068-tx/example~tplv-photomode.jpg',
+  source: 'oembed',
+};
+
+const exampleVendorAsha = {
+  id: 'asha',
+  name: 'Asha Campbell',
+  type: 'guide',
+  specialty: 'Portland Nature Guide',
+  parish: 'Portland',
+  bio: "Waterfalls, lagoons, and secret swimming holes. I'll show you Portland the way locals live it.",
+  priceFrom: 75,
+  whatsapp: '+18765550102',
+  rating: 5.0,
+  reviews: 146,
+  verified: true,
+  sample: true,
+  createdAt: '2026-08-06T12:00:00.000Z',
+};
+
+const exampleVendorMissP = {
+  id: 'miss-p-cookshop',
+  name: "Miss P's Cook Shop",
+  type: 'food',
+  specialty: 'Home-style Jamaican lunches',
+  parish: 'Portland',
+  bio: 'Roadside cook shop near Boston Bay. Brown stew, festival, and the pepper shrimp people drive across the parish for. Cash only, no website — just come.',
+  priceFrom: 8,
+  whatsapp: '+18765550110',
+  rating: 4.9,
+  reviews: 87,
+  verified: true,
+  sample: true,
+  createdAt: '2026-08-06T12:00:00.000Z',
+};
+
+const exampleItinerary = {
+  id: 'ai-1a2b3c4d',
+  title: 'Straun Castle, Crowd-Free',
+  days: 4,
+  tags: ['Nature', 'Culture', 'Food'],
+  vibe: 'Quiet ruins, empty waterfalls, and roadside jerk — Jamaica with minimal people.',
+  description:
+    'Built from a reel about Straun Castle with a "minimal people" vibe: weekday-morning visits, lesser-known spots, and Portland back roads instead of the resort strip.',
+  estimatedBudget: 'US$550–750 per person (excluding flights)',
+  bestFor: 'Couples and small groups who hate crowds',
+  schedule: [
+    {
+      day: 1,
+      title: 'Kingston Arrival & Blue Mountain Sunset',
+      location: 'Kingston / St. Andrew',
+      morning: 'Land in Kingston, grab a patty at Devon House',
+      afternoon: 'Drive up to Irish Town, coffee at a hillside estate',
+      evening: 'Sunset over the city from Strawberry Hill lookout',
+      tips: 'Rent a car with high clearance — the mountain roads are steep and narrow.',
+    },
+    {
+      day: 2,
+      title: 'Straun Castle, Early',
+      location: 'Stony Hill, St. Andrew',
+      morning: 'Straun Castle ruins at opening time — a weekday means you get it to yourself',
+      afternoon: 'Picnic in the gardens, then back roads toward Portland',
+      evening: 'Check into a guest house above Long Bay, dinner at a cook shop',
+      tips: 'The reel creator was right: go when it opens on a weekday and you may be the only visitors.',
+    },
+    {
+      day: 3,
+      title: 'Portland Waterfalls',
+      location: 'Port Antonio, Portland',
+      morning: 'Reach Falls before the tour buses (arrive by 9am)',
+      afternoon: 'Swim at the Blue Lagoon, bamboo raft on the Rio Grande',
+      evening: 'Jerk at Boston Bay — order the pork, ask for festival',
+      tips: 'Bring water shoes for Reach Falls; the guides can take you up the hidden upper falls.',
+    },
+    {
+      day: 4,
+      title: 'Winnifred & Departure',
+      location: 'Portland → Kingston',
+      morning: 'Winnifred Beach — locals-first, no resort crowds',
+      afternoon: 'Slow drive back over the mountains',
+      evening: 'Evening flight out of Kingston',
+      tips: 'Leave Portland by 2pm to make an evening flight comfortably.',
+    },
+  ],
+  vendorMatches: [
+    { vendorId: 'asha', reason: 'Day 3 is her home turf — she knows the quiet route up Reach Falls before the buses arrive.' },
+    { vendorId: 'miss-p-cookshop', reason: 'Perfect Day 2 dinner stop — five minutes from the Long Bay guest houses.' },
+    { vendorId: 'delroy-taxi', reason: 'Handles the Kingston pickup and the mountain drive on Days 1 and 4.' },
+  ],
+  reel: {
+    url: EXAMPLE_REEL_URL,
+    platform: 'tiktok',
+    author: 'itsbrialicia',
+    caption: 'Would definitely go again with minimal people 😭 #strauncastle #placestovisit #traveljamaica',
+    hashtags: ['strauncastle', 'placestovisit', 'traveljamaica'],
+    thumbnailUrl: 'https://p16-sign.tiktokcdn-us.com/obj/tos-useast5-p-0068-tx/example~tplv-photomode.jpg',
+  },
+  generator: 'minimax',
+  createdAt: '2026-08-06T15:30:00.000Z',
+};
+
+const examplePlanResponse = {
+  itinerary: exampleItinerary,
+  vendors: [
+    { ...exampleVendorAsha, matchReason: exampleItinerary.vendorMatches[0].reason },
+    { ...exampleVendorMissP, matchReason: exampleItinerary.vendorMatches[1].reason },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Schemas
+// ---------------------------------------------------------------------------
+
 const vendorSchema = {
   type: 'object',
   properties: {
-    id: { type: 'string', example: 'asha' },
-    name: { type: 'string', example: 'Asha Campbell' },
+    id: { type: 'string' },
+    name: { type: 'string' },
     type: { type: 'string', enum: ['guide', 'food', 'stay', 'transport', 'attraction', 'craft'] },
-    specialty: { type: 'string', example: 'Portland Nature Guide' },
-    parish: { type: 'string', example: 'Portland' },
+    specialty: { type: 'string' },
+    parish: { type: 'string' },
     bio: { type: 'string' },
-    priceFrom: { type: 'number', example: 75 },
-    whatsapp: { type: 'string', example: '+18765550102' },
+    priceFrom: { type: 'number', description: 'Starting price in USD' },
+    whatsapp: { type: 'string', description: 'How most of these vendors are actually reached' },
     instagram: { type: 'string' },
     avatar: { type: 'string', format: 'uri' },
-    rating: { type: 'number', example: 5.0 },
-    reviews: { type: 'integer', example: 146 },
+    rating: { type: 'number' },
+    reviews: { type: 'integer' },
     verified: { type: 'boolean' },
     sample: { type: 'boolean', description: 'True for demo seed entries' },
     createdAt: { type: 'string', format: 'date-time' },
@@ -23,51 +150,54 @@ const vendorSchema = {
 
 const itineraryDaySchema = {
   type: 'object',
+  description: 'One day of the trip, split into morning / afternoon / evening plus a local tip.',
   properties: {
-    day: { type: 'integer', example: 1 },
-    title: { type: 'string', example: 'Arrival & Winnifred Beach' },
-    location: { type: 'string', example: 'Port Antonio, Portland' },
-    morning: { type: 'string', example: 'Fly into Kingston, scenic drive over the Blue Mountains' },
-    afternoon: { type: 'string', example: 'Swim at Winnifred Beach — locals-first, no resort crowds' },
-    evening: { type: 'string', example: 'Jerk chicken at Boston Bay, sunset on the bay' },
-    tips: { type: 'string', example: 'Go weekday mornings for the quietest sand.' },
+    day: { type: 'integer' },
+    title: { type: 'string' },
+    location: { type: 'string' },
+    morning: { type: 'string' },
+    afternoon: { type: 'string' },
+    evening: { type: 'string' },
+    tips: { type: 'string' },
   },
 } as const;
 
 const itinerarySchema = {
   type: 'object',
   properties: {
-    id: { type: 'string', example: 'ai-1a2b3c4d' },
-    title: { type: 'string', example: 'Straun Castle & Quiet Portland' },
-    days: { type: 'integer', example: 5 },
+    id: { type: 'string', description: 'Save this — /v1/itineraries/{id} serves the plan forever (shareable link)' },
+    title: { type: 'string' },
+    days: { type: 'integer' },
     tags: { type: 'array', items: { type: 'string', enum: ['Adventure', 'Nature', 'Food', 'Culture', 'Beach', 'Nightlife', 'Wellness'] } },
-    vibe: { type: 'string', example: 'Crowd-free castles and hidden coves' },
+    vibe: { type: 'string' },
     description: { type: 'string' },
-    estimatedBudget: { type: 'string', example: 'US$650–900 per person' },
-    bestFor: { type: 'string', example: 'Couples who hate crowds' },
+    estimatedBudget: { type: 'string' },
+    bestFor: { type: 'string' },
     schedule: { type: 'array', items: itineraryDaySchema },
     vendorMatches: {
       type: 'array',
+      description: 'Which registry vendors fit this plan, and why — reasons reference specific days.',
       items: {
         type: 'object',
         properties: {
-          vendorId: { type: 'string', example: 'asha' },
-          reason: { type: 'string', example: 'Perfect for the Day 2 Reach Falls hike — she grew up there.' },
+          vendorId: { type: 'string' },
+          reason: { type: 'string' },
         },
       },
     },
     reel: {
       type: 'object',
+      description: 'What we read from the pasted link',
       properties: {
         url: { type: 'string', format: 'uri' },
         platform: { type: 'string', enum: ['tiktok', 'instagram', 'facebook', 'twitter', 'youtube', 'other'] },
-        author: { type: 'string', example: 'itsbrialicia' },
+        author: { type: 'string' },
         caption: { type: 'string' },
         hashtags: { type: 'array', items: { type: 'string' } },
         thumbnailUrl: { type: 'string', format: 'uri' },
       },
     },
-    generator: { type: 'string', enum: ['minimax', 'claude'] },
+    generator: { type: 'string', enum: ['minimax', 'claude'], description: 'Which AI produced the plan' },
     createdAt: { type: 'string', format: 'date-time' },
   },
 } as const;
@@ -78,7 +208,7 @@ const matchedVendorSchema = {
     {
       type: 'object',
       properties: {
-        matchReason: { type: 'string', example: 'Perfect for the Day 2 Reach Falls hike — she grew up there.' },
+        matchReason: { type: 'string', description: 'Why this vendor fits this specific plan' },
       },
     },
   ],
@@ -86,7 +216,7 @@ const matchedVendorSchema = {
 
 const errorSchema = {
   type: 'object',
-  properties: { error: { type: 'string', example: "Couldn't read this link — the video looks deleted, private, or mistyped." } },
+  properties: { error: { type: 'string' } },
 } as const;
 
 const urlRequestBody = {
@@ -99,14 +229,18 @@ const urlRequestBody = {
         properties: {
           url: {
             type: 'string',
-            description: 'Any TikTok link, including vt.tiktok.com / vm.tiktok.com short share links straight from the TikTok share sheet.',
-            example: 'https://vt.tiktok.com/ZS4CFS4pd/',
+            description: 'Any TikTok link — including vt.tiktok.com / vm.tiktok.com short links straight from the TikTok share sheet.',
           },
         },
       },
+      example: { url: EXAMPLE_REEL_URL },
     },
   },
 } as const;
+
+// ---------------------------------------------------------------------------
+// Spec
+// ---------------------------------------------------------------------------
 
 export const openapiSpec = {
   openapi: '3.0.3',
@@ -114,25 +248,382 @@ export const openapiSpec = {
     title: 'Kairi API',
     version: '1.0.0',
     description: [
-      '**See it. Paste it. Go.**',
+      '**See it. Paste it. Go.** Paste a TikTok travel reel → get a real, day-by-day Jamaica itinerary — matched to small local vendors (the guide, the cook shop, the driver) who have little or no digital presence.',
       '',
-      'Paste a TikTok travel reel and get a real, day-by-day Jamaica itinerary generated by AI — matched to small local vendors (the guide, the cook shop, the driver, the guest house) who have little or no digital presence.',
+      '## How it works, in 3 requests',
       '',
-      'Typical flow: `POST /v1/plan` with a reel URL → render the itinerary + matched vendors → `POST /v1/vendors/{id}/contact` when the traveller wants to book.',
+      '**1. Paste a reel — get a full trip plan** (this is the main endpoint; everything else supports it):',
+      '```bash',
+      'curl localhost:8787/v1/plan \\',
+      "  -H 'Content-Type: application/json' \\",
+      `  -d '{"url":"${EXAMPLE_REEL_URL}"}'`,
+      '```',
+      'You get back an `itinerary` (day-by-day schedule) and `vendors` (3–5 real local businesses matched to specific days of the plan). The itinerary is saved — its `id` works as a shareable link.',
+      '',
+      '**2. Open a saved plan** (e.g. from a shared link):',
+      '```bash',
+      'curl localhost:8787/v1/itineraries/ai-1a2b3c4d',
+      '```',
+      '',
+      '**3. Traveller taps "Contact" on a vendor:**',
+      '```bash',
+      "curl localhost:8787/v1/vendors/asha/contact \\",
+      "  -H 'Content-Type: application/json' \\",
+      `  -d '{"contact":"traveller@example.com","message":"Want to do the Reach Falls day!"}'`,
+      '```',
+      'This stores a lead and returns a ready-made WhatsApp link with a pre-filled message — because these vendors live on WhatsApp, not booking sites.',
+      '',
+      '## Good to know',
+      '- **Dead links fail honestly.** A deleted/private TikTok returns `422` with a clear message — never a made-up generic plan.',
+      '- **Vendors are never invented.** The AI can only match vendors that exist in the registry (`GET /v1/vendors`).',
+      '- **Plan generation takes 20–60s** and is rate-limited to 10/min per IP. Use `POST /v1/extract` first if you just want to preview what a reel says (it\'s free and instant).',
+      '- Every example in these docs is one continuous story: the real Strawn Castle reel → the plan it produces → the vendors it matches → a booking.',
     ].join('\n'),
   },
   servers: [{ url: 'http://localhost:8787', description: 'Local dev' }],
   tags: [
-    { name: 'System', description: 'Health & discovery' },
-    { name: 'Reels', description: 'Reading social posts' },
-    { name: 'Itineraries', description: 'AI trip plans — generated, saved, shareable' },
-    { name: 'Vendors', description: 'The local vendor marketplace — Kairi\'s differentiator' },
+    { name: 'Itineraries', description: 'The core flow: reel URL in → saved, shareable trip plan out.' },
+    { name: 'Vendors', description: "The local vendor marketplace — Kairi's differentiator. Browse, register, and send booking enquiries." },
+    { name: 'Reels', description: 'Read a social post without spending AI credits — useful for previews and validation.' },
+    { name: 'System', description: 'Health & discovery.' },
   ],
   paths: {
+    '/v1/plan': {
+      post: {
+        tags: ['Itineraries'],
+        summary: 'Paste a reel → get a trip plan',
+        description: [
+          '**The main endpoint.** Give it a TikTok URL; it reads the reel (caption, hashtags, creator), builds a day-by-day Jamaica itinerary around what the reel is actually about, and matches 3–5 vendors from the registry with a reason tied to a specific day.',
+          '',
+          'Hashtags are weighted **above** caption text for location signal — `#strauncastle` is more precise than "would go again 😭".',
+          '',
+          'Slow by nature (20–60s of AI generation) — show a loader. The result is saved; keep `itinerary.id` for shareable links.',
+        ].join('\n'),
+        requestBody: urlRequestBody,
+        responses: {
+          '200': {
+            description: 'The generated plan + matched vendors',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    itinerary: itinerarySchema,
+                    vendors: { type: 'array', items: matchedVendorSchema },
+                  },
+                },
+                example: examplePlanResponse,
+              },
+            },
+          },
+          '400': {
+            description: 'No URL in the request body',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Paste a link first.' } } },
+          },
+          '422': {
+            description: 'The link is dead, private, or mistyped — no plan is generated',
+            content: {
+              'application/json': {
+                schema: errorSchema,
+                example: { error: "Couldn't read this link — the video looks deleted, private, or mistyped." },
+              },
+            },
+          },
+          '429': {
+            description: 'More than 10 plans/min from one IP',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Too many requests — slow down a little.' } } },
+          },
+          '502': {
+            description: 'AI generation failed',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'AI generation failed (502) — try again in a moment.' } } },
+          },
+        },
+      },
+    },
+    '/v1/itineraries/{id}': {
+      get: {
+        tags: ['Itineraries'],
+        summary: 'Open a saved plan (shareable link)',
+        description: 'Every generated plan is saved under the `id` returned by `POST /v1/plan`. This endpoint powers shareable links — same response shape as `/v1/plan`.',
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' }, example: 'ai-1a2b3c4d' }],
+        responses: {
+          '200': {
+            description: 'The plan with its matched vendors',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    itinerary: itinerarySchema,
+                    vendors: { type: 'array', items: matchedVendorSchema },
+                  },
+                },
+                example: examplePlanResponse,
+              },
+            },
+          },
+          '404': {
+            description: 'Unknown id',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Itinerary not found.' } } },
+          },
+        },
+      },
+    },
+    '/v1/itineraries': {
+      get: {
+        tags: ['Itineraries'],
+        summary: 'List recent plans',
+        description: 'Newest first. Useful for a "recent trips" feed.',
+        parameters: [{ name: 'limit', in: 'query', schema: { type: 'integer', default: 20, maximum: 100 } }],
+        responses: {
+          '200': {
+            description: 'Recent plans',
+            content: {
+              'application/json': {
+                schema: { type: 'object', properties: { itineraries: { type: 'array', items: itinerarySchema } } },
+                example: { itineraries: [exampleItinerary] },
+              },
+            },
+          },
+        },
+      },
+    },
+    '/v1/vendors': {
+      get: {
+        tags: ['Vendors'],
+        summary: 'Browse local vendors',
+        description: 'The registry the AI matches from. Filter by `type` (guide, food, stay, transport, attraction, craft) and/or `parish`. Best-rated first.',
+        parameters: [
+          { name: 'type', in: 'query', schema: { type: 'string', enum: ['guide', 'food', 'stay', 'transport', 'attraction', 'craft'] }, example: 'food' },
+          { name: 'parish', in: 'query', schema: { type: 'string' }, example: 'Portland' },
+        ],
+        responses: {
+          '200': {
+            description: 'Matching vendors',
+            content: {
+              'application/json': {
+                schema: { type: 'object', properties: { vendors: { type: 'array', items: vendorSchema } } },
+                example: { vendors: [exampleVendorAsha, exampleVendorMissP] },
+              },
+            },
+          },
+        },
+      },
+      post: {
+        tags: ['Vendors'],
+        summary: 'Register a vendor',
+        description: 'Onboarding for small businesses with no digital presence — a WhatsApp number is all they need. New vendors start unverified (verification is manual) and immediately become matchable by the AI.',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['name', 'type', 'specialty', 'parish', 'bio'],
+                properties: {
+                  name: { type: 'string' },
+                  type: { type: 'string', enum: ['guide', 'food', 'stay', 'transport', 'attraction', 'craft'] },
+                  specialty: { type: 'string', description: 'One line: what they do' },
+                  parish: { type: 'string' },
+                  bio: { type: 'string', description: 'A couple of sentences in their own voice' },
+                  priceFrom: { type: 'number', description: 'Starting price in USD' },
+                  whatsapp: { type: 'string' },
+                  instagram: { type: 'string' },
+                  avatar: { type: 'string', format: 'uri' },
+                },
+              },
+              example: {
+                name: 'Blue Hole Tours',
+                type: 'attraction',
+                specialty: 'Secret falls swims',
+                parish: 'St. Ann',
+                bio: 'Family-run tours to the Blue Hole, small groups only.',
+                priceFrom: 25,
+                whatsapp: '+18765550199',
+              },
+            },
+          },
+        },
+        responses: {
+          '201': {
+            description: 'Vendor created (unverified)',
+            content: {
+              'application/json': {
+                schema: { type: 'object', properties: { vendor: vendorSchema } },
+                example: {
+                  vendor: {
+                    id: 'v-9f8e7d6c',
+                    name: 'Blue Hole Tours',
+                    type: 'attraction',
+                    specialty: 'Secret falls swims',
+                    parish: 'St. Ann',
+                    bio: 'Family-run tours to the Blue Hole, small groups only.',
+                    priceFrom: 25,
+                    whatsapp: '+18765550199',
+                    verified: false,
+                    reviews: 0,
+                    createdAt: '2026-08-06T16:00:00.000Z',
+                  },
+                },
+              },
+            },
+          },
+          '400': {
+            description: 'Validation error — the message names the field',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'bio: String must contain at least 10 character(s)' } } },
+          },
+        },
+      },
+    },
+    '/v1/vendors/{id}/contact': {
+      post: {
+        tags: ['Vendors'],
+        summary: 'Contact a vendor (booking enquiry)',
+        description: [
+          'What happens when a traveller taps **Contact** on a vendor card. Two things:',
+          '',
+          '1. A **lead** is stored for the vendor (their booking pipeline).',
+          '2. You get back a ready-made **`wa.me` WhatsApp link** with a pre-filled message — open it and the traveller is one tap from a conversation with the vendor.',
+          '',
+          'Pass `itineraryId` so the vendor knows which trip plan the enquiry came from.',
+        ].join('\n'),
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' }, example: 'asha' }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['contact'],
+                properties: {
+                  contact: { type: 'string', description: 'Phone or email the vendor can reply to' },
+                  name: { type: 'string' },
+                  message: { type: 'string', maxLength: 1000 },
+                  itineraryId: { type: 'string' },
+                },
+              },
+              example: {
+                contact: 'traveller@example.com',
+                name: 'Jordan',
+                message: 'Want to do the Reach Falls day from my plan!',
+                itineraryId: 'ai-1a2b3c4d',
+              },
+            },
+          },
+        },
+        responses: {
+          '200': {
+            description: 'Lead stored + WhatsApp deep link',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    ok: { type: 'boolean' },
+                    lead: {
+                      type: 'object',
+                      properties: {
+                        id: { type: 'string' },
+                        vendorId: { type: 'string' },
+                        contact: { type: 'string' },
+                        name: { type: 'string' },
+                        message: { type: 'string' },
+                        itineraryId: { type: 'string' },
+                        createdAt: { type: 'string', format: 'date-time' },
+                      },
+                    },
+                    whatsappLink: { type: 'string', format: 'uri', nullable: true },
+                  },
+                },
+                example: {
+                  ok: true,
+                  lead: {
+                    id: 'lead-3c4d5e6f',
+                    vendorId: 'asha',
+                    contact: 'traveller@example.com',
+                    name: 'Jordan',
+                    message: 'Want to do the Reach Falls day from my plan!',
+                    itineraryId: 'ai-1a2b3c4d',
+                    createdAt: '2026-08-06T16:05:00.000Z',
+                  },
+                  whatsappLink: 'https://wa.me/18765550102?text=Hi%20Asha!%20Found%20you%20on%20Kairi%20via%20my%20trip%20plan%20%E2%80%94%20Want%20to%20do%20the%20Reach%20Falls%20day%20from%20my%20plan!',
+                },
+              },
+            },
+          },
+          '400': {
+            description: 'Missing contact info',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Leave a phone number or email so the vendor can reply.' } } },
+          },
+          '404': {
+            description: 'Unknown vendor',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Vendor not found.' } } },
+          },
+        },
+      },
+    },
+    '/v1/extract': {
+      post: {
+        tags: ['Reels'],
+        summary: 'Preview a reel (no AI, instant, free)',
+        description: [
+          'Reads the reel via TikTok\'s public oEmbed endpoint — caption, creator, hashtags, thumbnail. No AI call, no cost, ~1 second.',
+          '',
+          'Use it to validate a pasted link or show a "here\'s what we found" preview before committing to the slower `/v1/plan`.',
+        ].join('\n'),
+        requestBody: urlRequestBody,
+        responses: {
+          '200': {
+            description: 'What the reel says',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    post: {
+                      type: 'object',
+                      properties: {
+                        platform: { type: 'string' },
+                        url: { type: 'string', format: 'uri' },
+                        caption: { type: 'string' },
+                        author: { type: 'string' },
+                        hashtags: { type: 'array', items: { type: 'string' } },
+                        locationHints: { type: 'array', items: { type: 'string' } },
+                        thumbnailUrl: { type: 'string', format: 'uri' },
+                        source: { type: 'string', enum: ['oembed', 'fallback'] },
+                      },
+                    },
+                  },
+                },
+                example: { post: examplePost },
+              },
+            },
+          },
+          '400': {
+            description: 'No URL supplied',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Paste a link first.' } } },
+          },
+          '422': {
+            description: 'Link is dead, private, or mistyped',
+            content: {
+              'application/json': {
+                schema: errorSchema,
+                example: { error: "Couldn't read this link — the video looks deleted, private, or mistyped." },
+              },
+            },
+          },
+          '502': {
+            description: 'Could not reach TikTok',
+            content: { 'application/json': { schema: errorSchema, example: { error: 'Could not reach the platform to read the post.' } } },
+          },
+        },
+      },
+    },
     '/health': {
       get: {
         tags: ['System'],
-        summary: 'Liveness + configured AI providers',
+        summary: 'Is the API up?',
+        description: 'Liveness check — also tells you whether the AI provider key is configured.',
         responses: {
           '200': {
             description: 'Service is up',
@@ -146,227 +637,10 @@ export const openapiSpec = {
                     time: { type: 'string', format: 'date-time' },
                   },
                 },
+                example: { ok: true, ai: { minimax: true }, time: '2026-08-06T16:00:00.000Z' },
               },
             },
           },
-        },
-      },
-    },
-    '/v1/extract': {
-      post: {
-        tags: ['Reels'],
-        summary: 'Read a reel without generating a plan',
-        description: 'Free (TikTok public oEmbed — no token, no AI spend). Returns the caption, creator, hashtags, and thumbnail. Dead, private, or mistyped links return **422** — never a silently generic result.',
-        requestBody: urlRequestBody,
-        responses: {
-          '200': {
-            description: 'Reel metadata',
-            content: {
-              'application/json': {
-                schema: {
-                  type: 'object',
-                  properties: {
-                    post: {
-                      type: 'object',
-                      properties: {
-                        platform: { type: 'string', example: 'tiktok' },
-                        url: { type: 'string', format: 'uri' },
-                        caption: { type: 'string', example: 'Would definitely go again with minimal people 😭 #strauncastle' },
-                        author: { type: 'string', example: 'itsbrialicia' },
-                        hashtags: { type: 'array', items: { type: 'string' }, example: ['strauncastle', 'traveljamaica'] },
-                        locationHints: { type: 'array', items: { type: 'string' } },
-                        thumbnailUrl: { type: 'string', format: 'uri' },
-                        source: { type: 'string', enum: ['oembed', 'fallback'] },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-          '400': { description: 'No URL supplied', content: { 'application/json': { schema: errorSchema } } },
-          '422': { description: 'Link is dead, private, or mistyped', content: { 'application/json': { schema: errorSchema } } },
-          '502': { description: 'Could not reach the platform', content: { 'application/json': { schema: errorSchema } } },
-        },
-      },
-    },
-    '/v1/plan': {
-      post: {
-        tags: ['Itineraries'],
-        summary: 'Reel URL → full AI itinerary + matched vendors',
-        description: 'The core endpoint. Extracts the reel, weights **hashtags above caption text** for location signal, generates a day-by-day Jamaica plan, and matches 3–5 vendors **from the registry only** (no hallucinated businesses). The plan is saved and shareable via its `id`. Expect 20–60s; rate-limited to 10/min per IP.',
-        requestBody: urlRequestBody,
-        responses: {
-          '200': {
-            description: 'Generated itinerary with matched vendors',
-            content: {
-              'application/json': {
-                schema: {
-                  type: 'object',
-                  properties: {
-                    itinerary: itinerarySchema,
-                    vendors: { type: 'array', items: matchedVendorSchema },
-                  },
-                },
-              },
-            },
-          },
-          '400': { description: 'No URL supplied', content: { 'application/json': { schema: errorSchema } } },
-          '422': { description: 'Link is dead, private, or mistyped', content: { 'application/json': { schema: errorSchema } } },
-          '429': { description: 'Rate limited', content: { 'application/json': { schema: errorSchema } } },
-          '502': { description: 'AI generation failed', content: { 'application/json': { schema: errorSchema } } },
-        },
-      },
-    },
-    '/v1/itineraries': {
-      get: {
-        tags: ['Itineraries'],
-        summary: 'Recent plans',
-        parameters: [
-          { name: 'limit', in: 'query', schema: { type: 'integer', default: 20, maximum: 100 } },
-        ],
-        responses: {
-          '200': {
-            description: 'Newest first',
-            content: {
-              'application/json': {
-                schema: { type: 'object', properties: { itineraries: { type: 'array', items: itinerarySchema } } },
-              },
-            },
-          },
-        },
-      },
-    },
-    '/v1/itineraries/{id}': {
-      get: {
-        tags: ['Itineraries'],
-        summary: 'One plan by id — powers shareable links',
-        parameters: [
-          { name: 'id', in: 'path', required: true, schema: { type: 'string', example: 'ai-1a2b3c4d' } },
-        ],
-        responses: {
-          '200': {
-            description: 'The plan with its matched vendors',
-            content: {
-              'application/json': {
-                schema: {
-                  type: 'object',
-                  properties: {
-                    itinerary: itinerarySchema,
-                    vendors: { type: 'array', items: matchedVendorSchema },
-                  },
-                },
-              },
-            },
-          },
-          '404': { description: 'Unknown id', content: { 'application/json': { schema: errorSchema } } },
-        },
-      },
-    },
-    '/v1/vendors': {
-      get: {
-        tags: ['Vendors'],
-        summary: 'Browse the vendor directory',
-        parameters: [
-          { name: 'type', in: 'query', schema: { type: 'string', enum: ['guide', 'food', 'stay', 'transport', 'attraction', 'craft'] } },
-          { name: 'parish', in: 'query', schema: { type: 'string', example: 'Portland' } },
-        ],
-        responses: {
-          '200': {
-            description: 'Vendors, best-rated first',
-            content: {
-              'application/json': {
-                schema: { type: 'object', properties: { vendors: { type: 'array', items: vendorSchema } } },
-              },
-            },
-          },
-        },
-      },
-      post: {
-        tags: ['Vendors'],
-        summary: 'Register a vendor',
-        description: 'Onboarding for small businesses with no digital presence. New vendors start unverified; verification is manual.',
-        requestBody: {
-          required: true,
-          content: {
-            'application/json': {
-              schema: {
-                type: 'object',
-                required: ['name', 'type', 'specialty', 'parish', 'bio'],
-                properties: {
-                  name: { type: 'string', example: 'Blue Hole Tours' },
-                  type: { type: 'string', enum: ['guide', 'food', 'stay', 'transport', 'attraction', 'craft'] },
-                  specialty: { type: 'string', example: 'Secret falls swims' },
-                  parish: { type: 'string', example: 'St. Ann' },
-                  bio: { type: 'string', example: 'Family-run tours to the Blue Hole, small groups only.' },
-                  priceFrom: { type: 'number', example: 25 },
-                  whatsapp: { type: 'string', example: '+18765550199' },
-                  instagram: { type: 'string' },
-                  avatar: { type: 'string', format: 'uri' },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          '201': { description: 'Created', content: { 'application/json': { schema: { type: 'object', properties: { vendor: vendorSchema } } } } },
-          '400': { description: 'Validation error', content: { 'application/json': { schema: errorSchema } } },
-        },
-      },
-    },
-    '/v1/vendors/{id}/contact': {
-      post: {
-        tags: ['Vendors'],
-        summary: 'Booking enquiry → stored lead + WhatsApp deep link',
-        description: 'Records a lead for the vendor and returns a ready-made `wa.me` link with a pre-filled message — because these vendors live on WhatsApp, not booking sites.',
-        parameters: [
-          { name: 'id', in: 'path', required: true, schema: { type: 'string', example: 'asha' } },
-        ],
-        requestBody: {
-          required: true,
-          content: {
-            'application/json': {
-              schema: {
-                type: 'object',
-                required: ['contact'],
-                properties: {
-                  contact: { type: 'string', description: 'Phone or email the vendor can reply to', example: 'traveller@example.com' },
-                  name: { type: 'string' },
-                  message: { type: 'string', maxLength: 1000, example: 'Want to do the Reach Falls day!' },
-                  itineraryId: { type: 'string', example: 'ai-1a2b3c4d' },
-                },
-              },
-            },
-          },
-        },
-        responses: {
-          '200': {
-            description: 'Lead stored',
-            content: {
-              'application/json': {
-                schema: {
-                  type: 'object',
-                  properties: {
-                    ok: { type: 'boolean' },
-                    lead: {
-                      type: 'object',
-                      properties: {
-                        id: { type: 'string', example: 'lead-9f8e7d6c' },
-                        vendorId: { type: 'string' },
-                        contact: { type: 'string' },
-                        message: { type: 'string' },
-                        itineraryId: { type: 'string' },
-                        createdAt: { type: 'string', format: 'date-time' },
-                      },
-                    },
-                    whatsappLink: { type: 'string', format: 'uri', nullable: true, example: 'https://wa.me/18765550102?text=Hi%20Asha!...' },
-                  },
-                },
-              },
-            },
-          },
-          '400': { description: 'Missing contact info', content: { 'application/json': { schema: errorSchema } } },
-          '404': { description: 'Unknown vendor', content: { 'application/json': { schema: errorSchema } } },
         },
       },
     },
