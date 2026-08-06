@@ -32,6 +32,8 @@ export type Itinerary = {
   id: string;
   /** What the source reel is actually about (e.g. "Santorini, Greece") — lets the UI say "we built you the Jamaica version of this vibe". */
   reelDestination?: string;
+  /** IATA code of the trip's main arrival airport (e.g. "KIN", "JTR") — powers flight search/booking. */
+  destinationAirport?: string;
   title: string;
   days: number;
   tags: string[];
@@ -68,6 +70,8 @@ export type Vendor = {
   avatar?: string;
   rating?: number;
   reviews?: number;
+  /** Short traveller quotes shown on vendor cards ("what people say"). */
+  quotes?: string[];
   verified: boolean;
   /** True for demo seed entries — replaced by real onboarded vendors at launch. */
   sample?: boolean;

@@ -39,6 +39,7 @@ function buildPrompt(post: ScrapedPost, vendors: Vendor[]): string {
     '- 3-5 days (default 4). Keep travel geographically sensible; name real places, beaches, viewpoints, food spots.',
     '- If the reel wants quiet/uncrowded vibes, plan around crowds (weekday mornings, lesser-known alternatives).',
     '- Each day: coords = approximate {latitude, longitude} of that day\'s main location, for map pins.',
+    '- destinationAirport = IATA code of the main arrival airport for this trip (Jamaica → "KIN" or "MBJ", Santorini → "JTR").',
     '- BE FAST AND CONCISE: morning/afternoon/evening max 10 words each; tips max 14 words; description max 25 words. Do not overthink — a good plan now beats a perfect plan later.',
     '',
     'Vendor matching: ONLY if the destination is in Jamaica, pick 3-5 vendors from the directory below that genuinely fit (right parish, right activity), each with a one-sentence reason tied to a specific day. Use only ids from the directory. For any non-Jamaica destination, vendorMatches must be [].',
@@ -47,7 +48,7 @@ function buildPrompt(post: ScrapedPost, vendors: Vendor[]): string {
     vendorDirectoryBlock(vendors),
     '',
     'Respond with ONLY a JSON object (no markdown fences, no prose) matching exactly this shape:',
-    '{"reelDestination":string,"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"coords":{"latitude":number,"longitude":number},"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
+    '{"reelDestination":string,"destinationAirport":string,"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"coords":{"latitude":number,"longitude":number},"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
     `tags must only use values from: ${VALID_TAGS.join(', ')}`,
   ]
     .filter(Boolean)
@@ -74,15 +75,17 @@ function buildInterestsPrompt(interests: string, vendors: Vendor[]): string {
     vendorDirectoryBlock(vendors),
     '',
     'Each day: coords = approximate {latitude, longitude} of that day\'s main location, for map pins.',
+    'destinationAirport = IATA code of the main arrival airport (Jamaica → "KIN" or "MBJ").',
     '',
     'Respond with ONLY a JSON object (no markdown fences, no prose) matching exactly this shape:',
-    '{"title":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"coords":{"latitude":number,"longitude":number},"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
+    '{"title":string,"destinationAirport":string,"days":int,"tags":string[],"vibe":string,"description":string,"estimatedBudget":string,"bestFor":string,"schedule":[{"day":int,"title":string,"location":string,"coords":{"latitude":number,"longitude":number},"morning":string,"afternoon":string,"evening":string,"tips":string}],"vendorMatches":[{"vendorId":string,"reason":string}]}',
     `tags must only use values from: ${VALID_TAGS.join(', ')}`,
   ].join('\n');
 }
 
 type RawPlan = {
   reelDestination?: string;
+  destinationAirport?: string;
   title: string;
   days: number;
   tags: string[];

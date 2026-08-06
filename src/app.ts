@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { DeadLinkError, UpstreamError, scrapePost } from './lib/scrape.js';
 import { PlannerError, generateItinerary } from './lib/planner.js';
 import { chatWithKairi, guidesForInterests } from './lib/kairi.js';
+import { FlightsError, bookFlight, flightsEnabled, searchFlights } from './lib/flights.js';
 import { places } from './data/places.seed.js';
 import { rateLimit } from './lib/rateLimit.js';
 import { store } from './lib/store.js';
@@ -79,6 +80,7 @@ app.get('/health', (c) =>
   c.json({
     ok: true,
     ai: { minimax: Boolean(process.env.MINIMAX_API_KEY) },
+    flights: flightsEnabled(),
     time: new Date().toISOString(),
   })
 );
@@ -165,6 +167,83 @@ app.get('/v1/itineraries/:id', (c) => {
   return c.json({ itinerary, vendors });
 });
 
+// ---- Calendar export -------------------------------------------------------
+
+function icsEscape(s: string): string {
+  return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+}
+
+app.get('/v1/itineraries/:id/calendar', (c) => {
+  const itinerary = store.getItinerary(c.req.param('id') ?? '');
+  if (!itinerary) return c.json({ error: 'Itinerary not found.' }, 404);
+
+  // Trip starts on ?start=YYYY-MM-DD, defaulting to three weeks from today.
+  const startParam = c.req.query('start');
+  const start = /^\d{4}-\d{2}-\d{2}$/.test(startParam ?? '')
+    ? new Date(`${startParam}T00:00:00Z`)
+    : new Date(Date.now() + 21 * 86400_000);
+
+  const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, '');
+  const events = itinerary.schedule.map((day) => {
+    const dayStart = new Date(start.getTime() + (day.day - 1) * 86400_000);
+    const dayEnd = new Date(dayStart.getTime() + 86400_000);
+    const desc = [`Morning: ${day.morning}`, `Afternoon: ${day.afternoon}`, `Evening: ${day.evening}`, day.tips ? `Tip: ${day.tips}` : '']
+      .filter(Boolean)
+      .join('\n');
+    return [
+      'BEGIN:VEVENT',
+      `UID:${itinerary.id}-day${day.day}@kairi.app`,
+      `DTSTAMP:${fmt(new Date())}T000000Z`,
+      `DTSTART;VALUE=DATE:${fmt(dayStart)}`,
+      `DTEND;VALUE=DATE:${fmt(dayEnd)}`,
+      `SUMMARY:${icsEscape(`Day ${day.day}: ${day.title} (${itinerary.title})`)}`,
+      `LOCATION:${icsEscape(day.location)}`,
+      `DESCRIPTION:${icsEscape(desc)}`,
+      'END:VEVENT',
+    ].join('\r\n');
+  });
+
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kairi//Trip//EN', ...events, 'END:VCALENDAR'].join('\r\n');
+  return c.body(ics, 200, {
+    'Content-Type': 'text/calendar; charset=utf-8',
+    'Content-Disposition': `attachment; filename="kairi-${itinerary.id}.ics"`,
+  });
+});
+
+// ---- Flights (Duffel sandbox) ----------------------------------------------
+
+const flightSearchBody = z.object({
+  origin: z.string().length(3, 'Origin must be a 3-letter airport code (e.g. JFK).'),
+  destination: z.string().length(3),
+  departureDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  returnDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+});
+
+app.post('/v1/flights/search', rateLimit('flights', 15), async (c) => {
+  const parsed = flightSearchBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
+  const offers = await searchFlights({
+    ...parsed.data,
+    origin: parsed.data.origin.toUpperCase(),
+    destination: parsed.data.destination.toUpperCase(),
+  });
+  return c.json({ offers, sandbox: true });
+});
+
+const flightBookBody = z.object({
+  offerId: z.string().min(4),
+  givenName: z.string().min(1),
+  familyName: z.string().min(1),
+  email: z.string().email(),
+});
+
+app.post('/v1/flights/book', rateLimit('flights', 15), async (c) => {
+  const parsed = flightBookBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
+  const booking = await bookFlight(parsed.data);
+  return c.json({ booking, sandbox: true });
+});
+
 // ---- Vendors ---------------------------------------------------------------
 
 app.get('/v1/vendors', (c) => {
@@ -244,7 +323,7 @@ app.post('/v1/vendors/:id/contact', rateLimit('contact', 15), async (c) => {
 // ---- Errors ----------------------------------------------------------------
 
 app.onError((err, c) => {
-  if (err instanceof DeadLinkError || err instanceof UpstreamError || err instanceof PlannerError) {
+  if (err instanceof DeadLinkError || err instanceof UpstreamError || err instanceof PlannerError || err instanceof FlightsError) {
     return c.json({ error: err.message }, err.status as 422 | 502);
   }
   console.error('Unhandled error:', err);
