@@ -1,0 +1,81 @@
+export type SocialPlatform = 'tiktok' | 'instagram' | 'facebook' | 'twitter' | 'youtube' | 'other';
+
+export type ScrapedPost = {
+  platform: SocialPlatform;
+  url: string;
+  caption: string;
+  author?: string;
+  hashtags: string[];
+  locationHints: string[];
+  thumbnailUrl?: string;
+  source: 'oembed' | 'fallback';
+};
+
+export type ItineraryDay = {
+  day: number;
+  title: string;
+  location: string;
+  morning: string;
+  afternoon: string;
+  evening: string;
+  tips: string;
+};
+
+export type VendorMatch = {
+  vendorId: string;
+  reason: string;
+};
+
+export type Itinerary = {
+  id: string;
+  title: string;
+  days: number;
+  tags: string[];
+  vibe: string;
+  description: string;
+  estimatedBudget: string;
+  bestFor: string;
+  schedule: ItineraryDay[];
+  vendorMatches: VendorMatch[];
+  reel: {
+    url: string;
+    platform: SocialPlatform;
+    author?: string;
+    caption: string;
+    hashtags: string[];
+    thumbnailUrl?: string;
+  };
+  generator: 'claude' | 'minimax';
+  createdAt: string;
+};
+
+export type VendorType = 'guide' | 'food' | 'stay' | 'transport' | 'attraction' | 'craft';
+
+export type Vendor = {
+  id: string;
+  name: string;
+  type: VendorType;
+  specialty: string;
+  parish: string;
+  bio: string;
+  priceFrom?: number;
+  whatsapp?: string;
+  instagram?: string;
+  avatar?: string;
+  rating?: number;
+  reviews?: number;
+  verified: boolean;
+  /** True for demo seed entries — replaced by real onboarded vendors at launch. */
+  sample?: boolean;
+  createdAt: string;
+};
+
+export type Lead = {
+  id: string;
+  vendorId: string;
+  itineraryId?: string;
+  name?: string;
+  contact: string;
+  message?: string;
+  createdAt: string;
+};

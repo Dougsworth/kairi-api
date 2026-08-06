@@ -1,0 +1,184 @@
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { logger } from 'hono/logger';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import { DeadLinkError, UpstreamError, scrapePost } from './lib/scrape.js';
+import { PlannerError, generateItinerary } from './lib/planner.js';
+import { rateLimit } from './lib/rateLimit.js';
+import { store } from './lib/store.js';
+import type { Vendor } from './types.js';
+
+export const app = new Hono();
+
+app.use('*', logger());
+app.use(
+  '*',
+  cors({
+    origin: (origin) => origin ?? '*', // hackathon-open; lock to app domains at launch
+    allowMethods: ['GET', 'POST', 'OPTIONS'],
+    maxAge: 86400,
+  })
+);
+
+app.get('/', (c) =>
+  c.json({
+    name: 'kairi-api',
+    tagline: 'See it. Paste it. Go.',
+    endpoints: {
+      'GET /health': 'liveness',
+      'POST /v1/extract': '{url} → reel metadata (caption, author, hashtags, thumbnail)',
+      'POST /v1/plan': '{url} → AI itinerary + matched local vendors (saved, shareable)',
+      'GET /v1/itineraries': 'recent plans',
+      'GET /v1/itineraries/:id': 'one plan by id',
+      'GET /v1/vendors': 'local vendor directory (?type=&parish=)',
+      'POST /v1/vendors': 'register a vendor',
+      'POST /v1/vendors/:id/contact': 'send a booking enquiry to a vendor',
+    },
+  })
+);
+
+app.get('/health', (c) =>
+  c.json({
+    ok: true,
+    ai: { minimax: Boolean(process.env.MINIMAX_API_KEY) },
+    time: new Date().toISOString(),
+  })
+);
+
+const urlBody = z.object({ url: z.string().min(8, 'Paste a link first.') });
+
+// ---- Extract ---------------------------------------------------------------
+
+app.post('/v1/extract', rateLimit('extract', 30), async (c) => {
+  const parsed = urlBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
+
+  const post = await scrapePost(parsed.data.url);
+  return c.json({ post });
+});
+
+// ---- Plan ------------------------------------------------------------------
+
+app.post('/v1/plan', rateLimit('plan', 10), async (c) => {
+  const parsed = urlBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
+
+  const post = await scrapePost(parsed.data.url);
+  const itinerary = await generateItinerary(post);
+  const vendors = itinerary.vendorMatches
+    .map((m) => {
+      const v = store.getVendor(m.vendorId);
+      return v ? { ...v, matchReason: m.reason } : null;
+    })
+    .filter(Boolean);
+
+  return c.json({ itinerary, vendors });
+});
+
+// ---- Itineraries -----------------------------------------------------------
+
+app.get('/v1/itineraries', (c) => {
+  const limit = Math.min(Number(c.req.query('limit') ?? 20) || 20, 100);
+  return c.json({ itineraries: store.listItineraries(limit) });
+});
+
+app.get('/v1/itineraries/:id', (c) => {
+  const itinerary = store.getItinerary(c.req.param('id'));
+  if (!itinerary) return c.json({ error: 'Itinerary not found.' }, 404);
+  const vendors = itinerary.vendorMatches
+    .map((m) => {
+      const v = store.getVendor(m.vendorId);
+      return v ? { ...v, matchReason: m.reason } : null;
+    })
+    .filter(Boolean);
+  return c.json({ itinerary, vendors });
+});
+
+// ---- Vendors ---------------------------------------------------------------
+
+app.get('/v1/vendors', (c) => {
+  const vendors = store.listVendors({
+    type: c.req.query('type'),
+    parish: c.req.query('parish'),
+  });
+  return c.json({ vendors });
+});
+
+const vendorBody = z.object({
+  name: z.string().min(2),
+  type: z.enum(['guide', 'food', 'stay', 'transport', 'attraction', 'craft']),
+  specialty: z.string().min(2),
+  parish: z.string().min(2),
+  bio: z.string().min(10),
+  priceFrom: z.number().positive().optional(),
+  whatsapp: z.string().optional(),
+  instagram: z.string().optional(),
+  avatar: z.string().url().optional(),
+});
+
+app.post('/v1/vendors', rateLimit('vendors', 10), async (c) => {
+  const parsed = vendorBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    return c.json({ error: `${issue.path.join('.')}: ${issue.message}` }, 400);
+  }
+
+  const vendor: Vendor = {
+    id: `v-${randomUUID().slice(0, 8)}`,
+    ...parsed.data,
+    verified: false, // real vendors start unverified; verification is manual
+    rating: undefined,
+    reviews: 0,
+    createdAt: new Date().toISOString(),
+  };
+  store.saveVendor(vendor);
+  return c.json({ vendor }, 201);
+});
+
+const contactBody = z.object({
+  contact: z.string().min(5, 'Leave a phone number or email so the vendor can reply.'),
+  name: z.string().optional(),
+  message: z.string().max(1000).optional(),
+  itineraryId: z.string().optional(),
+});
+
+app.post('/v1/vendors/:id/contact', rateLimit('contact', 15), async (c) => {
+  const vendor = store.getVendor(c.req.param('id') ?? '');
+  if (!vendor) return c.json({ error: 'Vendor not found.' }, 404);
+
+  const parsed = contactBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
+
+  const lead = {
+    id: `lead-${randomUUID().slice(0, 8)}`,
+    vendorId: vendor.id,
+    ...parsed.data,
+    createdAt: new Date().toISOString(),
+  };
+  store.saveLead(lead);
+
+  return c.json({
+    ok: true,
+    lead,
+    // Vendors with no digital presence get reached over WhatsApp — hand the
+    // client a ready-made deep link.
+    whatsappLink: vendor.whatsapp
+      ? `https://wa.me/${vendor.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+          `Hi ${vendor.name.split(' ')[0]}! Found you on Kairi${parsed.data.itineraryId ? ' via my trip plan' : ''} — ${parsed.data.message ?? 'I would love to book with you.'}`
+        )}`
+      : null,
+  });
+});
+
+// ---- Errors ----------------------------------------------------------------
+
+app.onError((err, c) => {
+  if (err instanceof DeadLinkError || err instanceof UpstreamError || err instanceof PlannerError) {
+    return c.json({ error: err.message }, err.status as 422 | 502);
+  }
+  console.error('Unhandled error:', err);
+  return c.json({ error: 'Something went wrong on our side — try again in a moment.' }, 500);
+});
+
+app.notFound((c) => c.json({ error: 'Not found. GET / lists available endpoints.' }, 404));
