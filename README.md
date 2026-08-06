@@ -5,7 +5,7 @@
 ## Stack
 
 - **Hono** (TypeScript) — runs locally on Node, deploys to Vercel unchanged (`api/index.ts` + `vercel.json`)
-- **MiniMax** (`abab6.5s-chat`) — the planner: weights hashtags over caption text for location signal, returns prompt-enforced JSON that's validated server-side
+- **MiniMax** (`MiniMax-M2`) — the planner: weights hashtags over caption text for location signal, returns prompt-enforced JSON that's validated server-side
 - **TikTok oEmbed** — free reel reading, no token, accepts `vt.tiktok.com` short share links; dead/private links return a real 422 instead of a generic plan
 - **JSON-file store** — itineraries, vendors, leads persist across restarts locally (degrades to in-memory on serverless; swap for Postgres later)
 

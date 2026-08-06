@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import type { Itinerary, ScrapedPost, Vendor } from '../types.js';
 import { store } from './store.js';
 
-const MINIMAX_MODEL = 'abab6.5s-chat';
-const MINIMAX_URL = 'https://api.minimax.chat/v1/text/chatcompletion_v2';
+const MINIMAX_MODEL = 'MiniMax-M2';
+const MINIMAX_URL = 'https://api.minimax.io/v1/chat/completions';
 
 const VALID_TAGS = ['Adventure', 'Nature', 'Food', 'Culture', 'Beach', 'Nightlife', 'Wellness'];
 
@@ -76,6 +76,8 @@ async function planWithMiniMax(post: ScrapedPost, vendors: Vendor[]): Promise<Ra
     body: JSON.stringify({
       model: MINIMAX_MODEL,
       messages: [{ role: 'user', content: buildPrompt(post, vendors) }],
+      // M2 is a reasoning model — leave room for thinking + the full JSON plan.
+      max_tokens: 8192,
     }),
     signal: AbortSignal.timeout(120_000),
   });
@@ -86,8 +88,10 @@ async function planWithMiniMax(post: ScrapedPost, vendors: Vendor[]): Promise<Ra
   if (json?.base_resp?.status_code && json.base_resp.status_code !== 0) {
     throw new PlannerError(`MiniMax error ${json.base_resp.status_code}: ${json.base_resp.status_msg}`);
   }
-  const text: string = json?.choices?.[0]?.message?.content ?? '';
-  // The model may wrap JSON in code fences or preamble — extract the object.
+  const rawText: string = json?.choices?.[0]?.message?.content ?? '';
+  // MiniMax-M2 emits <think>...</think> reasoning before the answer — drop it,
+  // then extract the JSON object (may still be wrapped in fences or preamble).
+  const text = rawText.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new PlannerError('AI returned no parseable plan — try again.');
 
