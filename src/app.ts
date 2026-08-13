@@ -244,6 +244,129 @@ app.post('/v1/flights/book', rateLimit('flights', 15), async (c) => {
   return c.json({ booking, sandbox: true });
 });
 
+// ---- One-click trip confirmation -------------------------------------------
+
+const confirmBody = z.object({
+  itineraryId: z.string().min(3),
+  passengerName: z.string().min(2).default('Kairi Traveller'),
+  email: z.string().email().default('demo@kairi.app'),
+  origin: z.string().length(3).default('JFK'),
+});
+
+/**
+ * The whole trip in one click: books the flight (Duffel sandbox, when
+ * configured), books every matched vendor as a lead, and returns a full cost
+ * breakdown. Everything is test-mode — no real money moves.
+ */
+app.post('/v1/trips/confirm', rateLimit('confirm', 10), async (c) => {
+  const parsed = confirmBody.safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) return c.json({ error: parsed.error.issues[0].message }, 400);
+  const { itineraryId, passengerName, email, origin } = parsed.data;
+
+  const itinerary = store.getItinerary(itineraryId);
+  if (!itinerary) return c.json({ error: 'Itinerary not found.' }, 404);
+
+  const depart = new Date(Date.now() + 21 * 86400_000);
+  const ret = new Date(depart.getTime() + itinerary.days * 86400_000);
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+  const lines: import('./types.js').TripLine[] = [];
+  let flightRef: string | undefined;
+
+  // 1. Flight — real sandbox booking when Duffel is configured; otherwise a note.
+  const destination = (itinerary.destinationAirport || 'KIN').toUpperCase();
+  if (flightsEnabled()) {
+    try {
+      const offers = await searchFlights({
+        origin: origin.toUpperCase(),
+        destination,
+        departureDate: iso(depart),
+        returnDate: iso(ret),
+      });
+      const cheapest = offers.reduce((a, b) => (parseFloat(a.totalAmount) <= parseFloat(b.totalAmount) ? a : b));
+      const [givenName, ...rest] = passengerName.trim().split(/\s+/);
+      const booked = await bookFlight({
+        offerId: cheapest.offerId,
+        givenName,
+        familyName: rest.join(' ') || 'Traveller',
+        email,
+      });
+      flightRef = booked.bookingReference;
+      lines.push({
+        kind: 'flight',
+        label: `Round-trip flight ${origin.toUpperCase()} → ${destination}`,
+        detail: `${booked.airline} · confirmation ${booked.bookingReference} (sandbox)`,
+        amount: parseFloat(booked.totalAmount),
+        currency: booked.totalCurrency,
+      });
+    } catch (err) {
+      lines.push({
+        kind: 'note',
+        label: `Flight ${origin.toUpperCase()} → ${destination}`,
+        detail: `Could not auto-book (${err instanceof Error ? err.message : 'error'}) — search manually`,
+        amount: null,
+        currency: 'USD',
+      });
+    }
+  } else {
+    lines.push({
+      kind: 'note',
+      label: `Flight ${origin.toUpperCase()} → ${destination}`,
+      detail: 'Auto-booking not configured — use the Flights search link',
+      amount: null,
+      currency: 'USD',
+    });
+  }
+
+  // 2. Vendors — book every matched vendor as a recorded lead.
+  for (const match of itinerary.vendorMatches) {
+    const vendor = store.getVendor(match.vendorId);
+    if (!vendor) continue;
+    store.saveLead({
+      id: `lead-${randomUUID().slice(0, 8)}`,
+      vendorId: vendor.id,
+      itineraryId,
+      name: passengerName,
+      contact: email,
+      message: `Trip confirmed via Kairi — ${itinerary.title} (${iso(depart)} to ${iso(ret)}). ${match.reason}`,
+      createdAt: new Date().toISOString(),
+    });
+    lines.push({
+      kind: 'vendor',
+      label: vendor.name,
+      detail: `${vendor.specialty} · booked, awaiting WhatsApp confirmation`,
+      amount: vendor.priceFrom ?? null,
+      currency: 'USD',
+    });
+  }
+
+  const totalAmount = Math.round(lines.reduce((sum, l) => sum + (l.amount ?? 0), 0) * 100) / 100;
+  const trip: import('./types.js').Trip = {
+    id: `trip-${randomUUID().slice(0, 8)}`,
+    itineraryId,
+    passenger: passengerName,
+    email,
+    origin: origin.toUpperCase(),
+    departDate: iso(depart),
+    returnDate: iso(ret),
+    flightBookingReference: flightRef,
+    lines,
+    totalAmount,
+    totalCurrency: lines.find((l) => l.kind === 'flight')?.currency ?? 'USD',
+    status: 'confirmed',
+    sandbox: true,
+    createdAt: new Date().toISOString(),
+  };
+  store.saveTrip(trip);
+  return c.json({ trip });
+});
+
+app.get('/v1/trips/:id', (c) => {
+  const trip = store.getTrip(c.req.param('id') ?? '');
+  if (!trip) return c.json({ error: 'Trip not found.' }, 404);
+  return c.json({ trip, itinerary: store.getItinerary(trip.itineraryId) ?? null });
+});
+
 // ---- Vendors ---------------------------------------------------------------
 
 app.get('/v1/vendors', (c) => {

@@ -1,13 +1,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Itinerary, Lead, Vendor } from '../types.js';
+import type { Itinerary, Lead, Trip, Vendor } from '../types.js';
 import { seedVendors } from '../data/vendors.seed.js';
 
 type DB = {
   itineraries: Record<string, Itinerary>;
   vendors: Record<string, Vendor>;
   leads: Lead[];
+  trips?: Record<string, Trip>;
 };
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -80,6 +81,15 @@ class Store {
   saveVendor(v: Vendor) {
     this.db.vendors[v.id] = v;
     this.persist();
+  }
+
+  saveTrip(trip: Trip) {
+    (this.db.trips ??= {})[trip.id] = trip;
+    this.persist();
+  }
+
+  getTrip(id: string): Trip | undefined {
+    return this.db.trips?.[id];
   }
 
   saveLead(lead: Lead) {

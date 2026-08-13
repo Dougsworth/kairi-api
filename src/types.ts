@@ -78,6 +78,32 @@ export type Vendor = {
   createdAt: string;
 };
 
+export type TripLine = {
+  kind: 'flight' | 'vendor' | 'note';
+  label: string;
+  detail?: string;
+  /** Null when the line has no bookable price (e.g. an informational note). */
+  amount: number | null;
+  currency: string;
+};
+
+export type Trip = {
+  id: string;
+  itineraryId: string;
+  passenger: string;
+  email?: string;
+  origin?: string;
+  departDate: string;
+  returnDate: string;
+  flightBookingReference?: string;
+  lines: TripLine[];
+  totalAmount: number;
+  totalCurrency: string;
+  status: 'confirmed';
+  sandbox: true;
+  createdAt: string;
+};
+
 export type Lead = {
   id: string;
   vendorId: string;
