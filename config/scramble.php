@@ -1,6 +1,5 @@
 <?php
 
-use Dedoc\Scramble\Http\Middleware\RestrictedDocsAccess;
 
 return [
     /*
@@ -140,9 +139,13 @@ return [
      */
     'flatten_deep_query_parameters' => true,
 
+    /*
+     * RestrictedDocsAccess is deliberately absent: it limits the docs to local
+     * environments, and the mobile, web, and dashboard teams need to read them
+     * on the deployed API. Put it back once the API requires authentication.
+     */
     'middleware' => [
         'web',
-        RestrictedDocsAccess::class,
     ],
 
     'extensions' => [],
