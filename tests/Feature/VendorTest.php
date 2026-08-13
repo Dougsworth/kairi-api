@@ -6,6 +6,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
+beforeEach(fn () => actingAsClient());
+
 function makeVendor(array $overrides = []): Vendor
 {
     return Vendor::create([

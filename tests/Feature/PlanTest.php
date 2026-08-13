@@ -49,6 +49,8 @@ function fakePlanner(array $overrides = []): void
 }
 
 beforeEach(function () {
+    actingAsClient();
+
     Vendor::create([
         'id' => 'v-stay', 'name' => 'Seaview Cottage', 'type' => 'stay',
         'specialty' => 'Guest house', 'parish' => 'Portland',

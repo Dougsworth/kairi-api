@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Http;
 
 uses(RefreshDatabase::class);
 
+beforeEach(fn () => actingAsClient());
+
 /** Shape a MiniMax chat-completion response around a given answer. */
 function minimaxReturns(array $answer, string $finishReason = 'stop'): array
 {

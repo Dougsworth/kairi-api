@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Http;
 
 uses(RefreshDatabase::class);
 
+beforeEach(fn () => actingAsClient());
+
 function tripItinerary(): Itinerary
 {
     $itinerary = Itinerary::create([

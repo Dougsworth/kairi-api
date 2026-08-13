@@ -48,12 +48,90 @@ return [
 
         /*
          * Description rendered on the home page of the API documentation (`/docs/api`).
+         *
+         * This is the first thing an integrating team reads, so it answers the
+         * four questions they always ask before the endpoint list: where do I
+         * point, how do I authenticate, how hard can I hit it, and what does a
+         * failure look like.
          */
-        'description' => '',
+        'description' => <<<'MARKDOWN'
+            Kairi turns a saved reel into a bookable trip in Jamaica. Paste a link, get a
+            day-by-day itinerary matched to real local vendors — guides, drivers, cooks,
+            photographers — with flights and a calendar file attached.
+
+            This reference is generated from the routes themselves, so it cannot drift from
+            what the API actually serves.
+
+            ## Getting started
+
+            1. **Read something public.** `GET /v1/vendors` and `GET /v1/itineraries` need no
+               credentials — try them from the panel on the right.
+            2. **Get a token** for anything that writes or costs money: `php artisan kairi:token "mobile app"`.
+            3. **Send it** on every write as `Authorization: Bearer <token>`.
+
+            ## Authentication
+
+            Reads are public: a shared trip link has to open for someone with no app installed,
+            and the vendor directory is what the marketing site renders.
+
+            Writes require a Sanctum bearer token. Every authenticated endpoint either spends
+            money per call (the AI planner, flight search and booking) or changes stored data.
+
+            ```http
+            POST /v1/plan
+            Authorization: Bearer 3|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+            Content-Type: application/json
+            ```
+
+            A missing or invalid token returns `401` — never a `200` with an empty body.
+
+            ## Rate limits
+
+            Limits are per IP, per minute, and applied across every instance. Responses carry
+            `X-RateLimit-Limit` and `X-RateLimit-Remaining`; a `429` also carries `Retry-After`.
+
+            | Endpoint | Requests / minute |
+            | --- | --- |
+            | `POST /v1/extract` | 30 |
+            | `POST /v1/chat` | 20 |
+            | `POST /v1/flights/search`, `POST /v1/flights/book` | 15 |
+            | `POST /v1/vendors/{id}/contact` | 15 |
+            | `POST /v1/plan` | 10 |
+            | `POST /v1/trips/confirm` | 10 |
+            | `POST /v1/vendors` | 10 |
+
+            ## Errors
+
+            Every response from this API is JSON, including failures. Errors are a single
+            `error` string, plus Laravel's `errors` object when validation is what failed.
+
+            ```json
+            { "error": "This endpoint needs an API token. Send it as: Authorization: Bearer <token>" }
+            ```
+
+            | Status | Meaning |
+            | --- | --- |
+            | `401` | Missing or invalid bearer token |
+            | `404` | No such route or record — `GET /` lists the endpoints |
+            | `422` | Validation failed; see the `errors` object |
+            | `429` | Rate limited; wait `Retry-After` seconds |
+            | `5xx` | Our side. Safe to retry the request once |
+
+            ## Conventions
+
+            - All timestamps are ISO 8601 in UTC.
+            - IDs are opaque strings — do not parse them.
+            - Money is returned as a decimal string with a separate ISO 4217 `currency`.
+            - Flights run against the Duffel **sandbox**: bookings are real API calls, but no
+              ticket is issued and no card is charged.
+
+            `GET /health` reports liveness plus whether the AI planner and flight provider are
+            configured — point your uptime monitor at it.
+            MARKDOWN,
     ],
 
     'ui' => [
-        'title' => null,
+        'title' => 'Kairi — API Reference',
     ],
 
     'renderer' => 'elements',
@@ -61,13 +139,16 @@ return [
     'renderers' => [
         /*
          * Stoplight Elements config options: https://docs.stoplight.io/docs/elements/b074dc47b2826-elements-configuration-options
+         *
+         * `view` points at resources/views/docs.blade.php — Scramble's own view
+         * with Kairi's top bar and theme tokens wrapped around it.
          */
         'elements' => [
-            'view' => 'scramble::docs',
+            'view' => 'docs',
             'theme' => 'light',
             'hideTryIt' => false,
             'hideSchemas' => false,
-            'logo' => '',
+            'logo' => '/character.png',
             'tryItCredentialsPolicy' => 'include',
             'layout' => 'responsive',
             'router' => 'hash',
@@ -101,7 +182,15 @@ return [
      * ],
      * ```
      */
-    'servers' => null,
+    /*
+     * `apiPrefix: ''` in bootstrap/app.php puts the routes at the root, so the
+     * server derived from `api_path` would send "Try It" to /api/v1/... and 404.
+     * An empty value resolves through url() to whichever host is serving the
+     * docs — localhost in development, Laravel Cloud in production.
+     */
+    'servers' => [
+        'Kairi API' => '',
+    ],
 
     /**
      * Determines how Scramble stores the descriptions of enum cases.
@@ -172,6 +261,10 @@ return [
      *     ],
      * ],
      */
-    // 'security_strategy' => \Dedoc\Scramble\SecurityDocumentation\MiddlewareAuthSecurityStrategy::class,
-    'security_strategy' => null,
+    /*
+     * Enabled so the reference shows which endpoints need a bearer token and so
+     * "Try It" offers a token field. Routes without `auth` middleware — the
+     * public reads — are documented as `security: []`.
+     */
+    'security_strategy' => \Dedoc\Scramble\SecurityDocumentation\MiddlewareAuthSecurityStrategy::class,
 ];

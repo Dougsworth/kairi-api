@@ -3,6 +3,8 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\ForceJsonRequest;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -19,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        $middleware->prepend(ForceJsonRequest::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Every response from this app is JSON — there is no HTML surface.
@@ -26,6 +29,13 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             return response()->json(['error' => 'Not found. GET / lists available endpoints.'], 404);
+        });
+
+        $exceptions->render(function (AuthenticationException $e, Request $request) {
+            return response()->json(
+                ['error' => 'This endpoint needs an API token. Send it as: Authorization: Bearer <token>'],
+                401
+            );
         });
 
         $exceptions->render(function (ThrottleRequestsException $e, Request $request) {

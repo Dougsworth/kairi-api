@@ -59,17 +59,39 @@ actually serves.
 | POST | `/v1/vendors` | Business sign-up |
 | POST | `/v1/vendors/{id}/contact` | Booking enquiry, returns a WhatsApp deep link |
 
-Errors are always `{"error": "..."}`. Validation problems return 400, unknown records 404,
-rate limiting 429 with a `Retry-After` header, and upstream failures 502.
+Errors are always `{"error": "..."}`. Validation problems return 400, missing tokens 401,
+unknown records 404, rate limiting 429 with a `Retry-After` header, and upstream failures 502.
+
+## Authentication
+
+Reads are public — a shared trip link has to open for someone with no app installed, and
+the vendor directory is what the marketing site shows. **Every POST needs a token**, because
+each one either spends money with MiniMax or Duffel, or changes stored data.
+
+Issue one per client:
+
+```bash
+php artisan kairi:token "mobile app"     # prints the token once
+php artisan kairi:token --list           # who has one, and when they last called
+php artisan kairi:token --revoke=3       # stops working immediately
+```
+
+Clients send it as a bearer token:
+
+```
+Authorization: Bearer 4|xxxxxxxxxxxxxxxxxxxx
+```
 
 ## Layout
 
 ```
 app/
+  Console/       kairi:token — issue, list, and revoke client tokens
   Enums/         VendorType, SocialPlatform, TripLineKind, Generator
   Exceptions/    ApiException and the errors travellers are allowed to see
   Http/
     Controllers/ one per domain
+    Middleware/  ForceJsonRequest — this API only speaks JSON
     Requests/    validation, returning the {"error": ...} 400 contract
     Resources/   camelCase JSON, independent of snake_case columns
   Models/        Itinerary, ItineraryDay, Vendor, Trip, TripLine, Lead
