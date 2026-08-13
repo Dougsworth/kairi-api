@@ -11,6 +11,11 @@ use Illuminate\Http\Response;
 
 class ItineraryController extends Controller
 {
+    /**
+     * Recent itineraries.
+     *
+     * Newest first. `?limit=` defaults to 20 and is capped at 100.
+     */
     public function index(Request $request): JsonResponse
     {
         $limit = min((int) $request->query('limit', 20) ?: 20, 100);
@@ -26,6 +31,12 @@ class ItineraryController extends Controller
         ]);
     }
 
+    /**
+     * One itinerary.
+     *
+     * The plan with its day-by-day schedule and matched vendors. Public on purpose:
+     * a shared trip link has to open for someone with no app installed.
+     */
     public function show(string $id): JsonResponse
     {
         $itinerary = Itinerary::with(['schedule', 'vendors'])->find($id);

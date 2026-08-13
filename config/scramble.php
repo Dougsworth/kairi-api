@@ -144,7 +144,7 @@ return [
          * with Kairi's top bar and theme tokens wrapped around it.
          */
         'elements' => [
-            'view' => 'docs',
+            'view' => 'docs.reference',
             'theme' => 'light',
             'hideTryIt' => false,
             'hideSchemas' => false,

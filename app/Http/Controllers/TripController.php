@@ -34,6 +34,11 @@ class TripController extends Controller
         return response()->json(['trip' => new TripResource($trip)]);
     }
 
+    /**
+     * One trip.
+     *
+     * The confirmed trip with its cost lines and the itinerary it came from.
+     */
     public function show(string $id): JsonResponse
     {
         $trip = Trip::with(['lines', 'itinerary.schedule', 'itinerary.vendors'])->find($id);

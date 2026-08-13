@@ -9,6 +9,12 @@ use Illuminate\Http\JsonResponse;
 
 class FlightController extends Controller
 {
+    /**
+     * Search flights.
+     *
+     * Duffel sandbox offers for an origin, destination and dates. Responses carry
+     * `sandbox: true` — these are real API calls against test inventory.
+     */
     public function search(FlightSearchRequest $request, DuffelFlights $flights): JsonResponse
     {
         $offers = $flights->search(
@@ -21,6 +27,12 @@ class FlightController extends Controller
         return response()->json(['offers' => $offers, 'sandbox' => true]);
     }
 
+    /**
+     * Book a flight offer.
+     *
+     * Books an offer from a search against the Duffel sandbox. No ticket is issued
+     * and no card is charged.
+     */
     public function book(FlightBookRequest $request, DuffelFlights $flights): JsonResponse
     {
         $booking = $flights->book(

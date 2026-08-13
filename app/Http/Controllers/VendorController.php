@@ -14,6 +14,12 @@ use Illuminate\Support\Str;
 
 class VendorController extends Controller
 {
+    /**
+     * Vendor directory.
+     *
+     * Filter with `?type=` and `?parish=`. Verified vendors sort first. This is what
+     * the marketing site renders.
+     */
     public function index(Request $request): JsonResponse
     {
         $vendors = Vendor::query()
@@ -26,6 +32,11 @@ class VendorController extends Controller
         return response()->json(['vendors' => VendorResource::collection($vendors)]);
     }
 
+    /**
+     * Register a vendor.
+     *
+     * Creates the vendor unverified — verification is a human decision.
+     */
     public function store(StoreVendorRequest $request): JsonResponse
     {
         $vendor = Vendor::create([
@@ -40,6 +51,12 @@ class VendorController extends Controller
         return response()->json(['vendor' => new VendorResource($vendor)], 201);
     }
 
+    /**
+     * Send a booking enquiry.
+     *
+     * Records the enquiry as a lead and returns a prefilled WhatsApp link addressed
+     * to the vendor.
+     */
     public function contact(ContactVendorRequest $request, string $id): JsonResponse
     {
         $vendor = Vendor::find($id);

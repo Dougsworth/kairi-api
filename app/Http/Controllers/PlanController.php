@@ -12,6 +12,12 @@ use Illuminate\Http\JsonResponse;
 
 class PlanController extends Controller
 {
+    /**
+     * Read a reel.
+     *
+     * Takes an Instagram or TikTok URL and returns the caption, author, hashtags and
+     * thumbnail — without spending a planning call.
+     */
     public function extract(ExtractRequest $request, ReelScraper $scraper): JsonResponse
     {
         return response()->json([
@@ -19,6 +25,12 @@ class PlanController extends Controller
         ]);
     }
 
+    /**
+     * Build an itinerary.
+     *
+     * A reel URL or a list of interests in; a saved, shareable day-by-day plan out,
+     * with local vendors already matched to it.
+     */
     public function store(PlanRequest $request, ReelScraper $scraper, ItineraryPlanner $planner): JsonResponse
     {
         $post = $request->filled('url')

@@ -7,6 +7,11 @@ use Illuminate\Http\JsonResponse;
 
 class ServiceController extends Controller
 {
+    /**
+     * Endpoint index.
+     *
+     * What this API serves, in one response.
+     */
     public function index(): JsonResponse
     {
         return response()->json([
@@ -29,6 +34,12 @@ class ServiceController extends Controller
         ]);
     }
 
+    /**
+     * Liveness.
+     *
+     * Reports whether the AI planner and the flight provider are configured. Point
+     * your uptime monitor here.
+     */
     public function health(DuffelFlights $flights): JsonResponse
     {
         return response()->json([
