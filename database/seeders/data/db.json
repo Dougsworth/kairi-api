@@ -1,0 +1,1579 @@
+{
+  "itineraries": {
+    "ai-6e784b29": {
+      "id": "ai-6e784b29",
+      "title": "Quiet Green Portland: Straun Castle Gardens & the Slow Side of Jamaica",
+      "days": 5,
+      "tags": [
+        "Nature",
+        "Culture",
+        "Food",
+        "Wellness"
+      ],
+      "vibe": "Misty hillside gardens, empty river mornings, and a veranda over the sea — Jamaica with the volume turned down",
+      "description": "Inspired by that windscreen view of a green Portland lane climbing toward Straun Castle Gardens, this five-day plan is built around beating the crowds. Weekday visits, early starts, and lesser-known coves mean you get the botanical gardens, Rio Grande, and Boston Bay almost to yourself. Base yourself in the Long Bay/Port Antonio stretch, eat at roadside cook shops, and let the mountains and sea do the rest.",
+      "estimatedBudget": "US$850–1,300 per person for 5 days (guest house stays, private driver, local eats, entry fees)",
+      "bestFor": "Slow travellers, nature lovers, and couples or solo visitors who'd rather have a garden to themselves than share a beach with a bus",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Cross-Island Run to Portland",
+          "location": "Montego Bay → Port Antonio",
+          "morning": "Land in Mo Bay, grab a fixed-price private driver instead of a tour van",
+          "afternoon": "Coast road east through Annotto Bay with a jerk and fry fish stop at Chovey's",
+          "evening": "Check into a family guest house above Long Bay, dinner on the veranda",
+          "tips": "The north coast run is 4–5 hours with stops — leave Mo Bay before 1pm so you're not driving the Buff Bay stretch in the dark. Agree the fare up front, no meter culture here."
+        },
+        {
+          "day": 2,
+          "title": "Straun Castle Gardens, Empty",
+          "location": "Portland hills",
+          "morning": "Be at Straun Castle Gardens for opening on a weekday — that green lane is yours alone",
+          "afternoon": "Slow loop through the palm and heliconia beds, then Somerset Falls on the way back down",
+          "evening": "Cook shop dinner in Port Antonio, early night",
+          "tips": "Tuesday–Thursday before 10am is the sweet spot; weekends and cruise days bring groups. Wear grippy shoes — the paths hold water after rain — and carry cash for entry. Ask staff which section is flowering that week."
+        },
+        {
+          "day": 3,
+          "title": "Rio Grande & Rafting",
+          "location": "Rio Grande Valley, Portland",
+          "morning": "Bamboo raft the Rio Grande from Berrydale with a licensed captain",
+          "afternoon": "Swim stop in a limestone gorge, then Winnifred Beach for fried fish and bammy",
+          "evening": "Sunset drinks in Boston, jerk pork straight off the pimento wood",
+          "tips": "Book the first raft of the day (around 8:30am) for glassy water and no other rafts in sight. At Boston, ask for it 'chop small' and take a side of festival — and yes, cash only."
+        },
+        {
+          "day": 4,
+          "title": "Falls, Lagoon & Secret Swims",
+          "location": "Fairy Hill / Blue Lagoon",
+          "morning": "Reach Falls early, then a local's secret swimming hole off the main road",
+          "afternoon": "Blue Lagoon by small boat before the afternoon crowd arrives",
+          "evening": "Home-style brown stew lunch-turned-dinner near Boston Bay",
+          "tips": "Reach Falls opens 8:30am — the first hour is the only quiet one. The lagoon is coldest and clearest before 11am; negotiate the boat directly with the captains at the steps."
+        },
+        {
+          "day": 5,
+          "title": "Blue Mountain Send-Off",
+          "location": "St. Andrew → Kingston or Mo Bay",
+          "morning": "Drive up through Section for a coffee estate walk and mountain views",
+          "afternoon": "Kingston street food crawl or continue west for your flight",
+          "evening": "Late Kingston dinner and dancehall history, or airport drop",
+          "tips": "The Buff Bay road over the mountains is scenic but rough after rain — check conditions the night before or route via Kingston's Junction road instead."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Miss Angela's two-room guest house above Long Bay is the quiet, veranda-and-yard-breakfast base this whole Portland plan runs from, starting Day 1."
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Day 3's first-raft-of-the-morning Rio Grande float needs exactly this kind of licensed captain who'll add swim stops in the gorge."
+        },
+        {
+          "vendorId": "asha",
+          "reason": "For Day 4's Reach Falls and the off-the-map swimming hole, Asha knows the local access points that keep you away from the tour groups."
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Your Day 3 evening in Boston and Day 4 dinner are built around Miss P's brown stew, festival and pepper shrimp — cash in hand, no booking needed."
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Delroy handles the Day 1 Mo Bay-to-Port Antonio cross-island run and the Day 5 mountain route at a fixed price agreed before you set off."
+        }
+      ],
+      "reel": {
+        "url": "https://vt.tiktok.com/ZS4CFS4pd/",
+        "platform": "tiktok",
+        "author": "itsbrialicia",
+        "caption": "Would definitely go again with minimal people 😭 #strauncastle #placestovisit #jamaicantiktok🇯🇲viral #traveljamaica #foryoupage",
+        "hashtags": [
+          "strauncastle",
+          "placestovisit",
+          "jamaicantiktok🇯🇲viral",
+          "traveljamaica",
+          "foryoupage"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-useast8-p-0068-tx2/owIRBoavCAAi1yAEaVwYmBtsAliEwlAAzBJpy~tplv-tiktokx-origin.image?dr=14575&x-expires=1786219200&x-signature=TRTgs3Zfhr6tMpMQNi5ow3cxa7w%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "claude",
+      "createdAt": "2026-08-06T20:40:26.107Z"
+    },
+    "ai-a4c544ed": {
+      "id": "ai-a4c544ed",
+      "title": "Quiet Green Jamaica: Straun Castle Gardens & the Portland Backroads",
+      "days": 5,
+      "tags": [
+        "Nature",
+        "Culture",
+        "Food",
+        "Adventure",
+        "Wellness"
+      ],
+      "vibe": "Slow, green and uncrowded — misty hill roads, garden estates, river mornings and cook-shop lunches",
+      "description": "Inspired by that drive up the narrow hill road to Straun Castle Gardens, this plan chases the same feeling: lush north-east Jamaica with almost nobody else around. You'll base yourself in Portland, hit the gardens on a weekday opening slot before tour vans arrive, raft the Rio Grande at first light, swim in blue holes the resorts don't mention, and eat where there's no menu — just a pot and a price. One day climbs into the Blue Mountains for coffee and cool air, and there's a Kingston culture night for contrast before you head back to the quiet.",
+      "estimatedBudget": "US$950–1,400 per person for 5 days (guest house stays, private driver share, entries and local food)",
+      "bestFor": "Nature lovers and slow travellers who'd rather have a garden to themselves than a beach club",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Land, Drive East, Breathe Out",
+          "location": "Montego Bay → Port Antonio, Portland",
+          "morning": "Airport pickup in Mo Bay, coastal drive east",
+          "afternoon": "Stop at Somerset Falls or a roadside jelly coconut stand near Annotto Bay",
+          "evening": "Check in above Long Bay, veranda dinner and sea sound",
+          "tips": "The Mo Bay–Port Antonio run is 3.5–4 hours; agree a fixed price before you leave the airport and ask to take the north coast road, not the highway inland. Buy cash (JMD) at the airport — most of Portland is cash only."
+        },
+        {
+          "day": 2,
+          "title": "Straun Castle Gardens, Before the Crowd",
+          "location": "Buff Bay / Orange Bay hills, Portland",
+          "morning": "Arrive at Straun Castle Gardens right at opening on a weekday",
+          "afternoon": "Cook-shop lunch, then Somerset Falls or a quiet river dip inland",
+          "evening": "Sunset on the Long Bay cliffs, early night",
+          "tips": "Go Tuesday–Thursday and be there within the first hour of opening — that's the difference between a private garden and a queue. Call ahead, the hill road is one lane with blind corners, so a local driver is worth it. Wear real shoes; the paths get slick after rain."
+        },
+        {
+          "day": 3,
+          "title": "Rio Grande at First Light",
+          "location": "Rio Grande Valley & Boston Bay, Portland",
+          "morning": "Bamboo raft from Berrydale down the Rio Grande gorge",
+          "afternoon": "Jerk pork at Boston Bay, then Winnifred Beach (locals' beach, no gate)",
+          "evening": "Blue Lagoon at dusk, then fish tea in Drapers",
+          "tips": "Book the 8am raft — the valley is mist-quiet and you'll pass maybe two other rafts. Ask your captain for a swim stop. At Boston Bay order pork by the pound with festival and skip the pre-cut portions."
+        },
+        {
+          "day": 4,
+          "title": "Up into the Blue Mountains",
+          "location": "Blue Mountains, St. Andrew → Kingston",
+          "morning": "Sunrise hike or a coffee estate walk above Irish Town",
+          "afternoon": "Roast coffee tasting, lunch with a valley view",
+          "evening": "Kingston street food and dancehall history downtown",
+          "tips": "It's genuinely cold before 8am up there — bring a layer. If you only do one stop, make it a small family estate rather than the big visitor centre. Kingston at night is fine with a guide who knows which corners to walk."
+        },
+        {
+          "day": 5,
+          "title": "Craft, Coast, Goodbye",
+          "location": "Ocho Rios, St. Ann → Montego Bay",
+          "morning": "Watch a carver work near Ocho Rios, pick up something real",
+          "afternoon": "Quick stop at Laughing Waters or Reggae Beach, lunch by the sea",
+          "evening": "Coast road back to Mo Bay for departure",
+          "tips": "Skip the cruise-port craft market and buy direct from the carver — same price, actual maker. Leave St. Ann by 3pm if you have an evening flight; the Ocho Rios strip clogs badly at school-out time."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "asha",
+          "reason": "Asha knows the Portland back roads that lead to Straun Castle Gardens and the unmarked swimming holes you'll want on Day 2 and 3."
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "His 8am Rio Grande departure is exactly the quiet, empty-gorge raft trip Day 3 is built around."
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Perfect Day 2 lunch stop after the gardens — brown stew and pepper shrimp near Boston Bay, cash only, no crowd."
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Your Portland base for Days 1–3: a two-room veranda guest house above Long Bay that matches the reel's 'minimal people' wish."
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Delroy handles the Day 1 Mo Bay–Port Antonio run and the Day 5 return, and knows the one-lane hill road up to the gardens."
+        }
+      ],
+      "reel": {
+        "url": "https://vt.tiktok.com/ZS4CFS4pd/",
+        "platform": "tiktok",
+        "author": "itsbrialicia",
+        "caption": "Would definitely go again with minimal people 😭 #strauncastle #placestovisit #jamaicantiktok🇯🇲viral #traveljamaica #foryoupage",
+        "hashtags": [
+          "strauncastle",
+          "placestovisit",
+          "jamaicantiktok🇯🇲viral",
+          "traveljamaica",
+          "foryoupage"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-useast8-p-0068-tx2/owIRBoavCAAi1yAEaVwYmBtsAliEwlAAzBJpy~tplv-tiktokx-origin.image?dr=14575&x-expires=1786219200&x-signature=TRTgs3Zfhr6tMpMQNi5ow3cxa7w%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "claude",
+      "createdAt": "2026-08-06T20:41:40.962Z"
+    },
+    "ai-a8ba7a40": {
+      "id": "ai-a8ba7a40",
+      "title": "Quiet Portland: A Secret Jamaica itinerary",
+      "days": 5,
+      "tags": [
+        "Nature",
+        "Adventure",
+        "Food",
+        "Culture",
+        "Beach"
+      ],
+      "vibe": "Off-the-beaten-path, uncrowded, local secrets — for travelers who want to escape the resort crowds",
+      "description": "Discover the Jamaica that locals keep to themselves. This 5-day Portland Parish itinerary avoids the tourist throngs with secret swimming holes, sunrise mountain hikes, and roadside jerk stops. Perfect for travelers who heard the reel and want minimal people with maximum authentic experiences.",
+      "estimatedBudget": "$650-900 USD per person (excluding flights)",
+      "bestFor": "Couples and solo travelers seeking quiet, nature-focused adventures and genuine local connections",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrival & River Secrets",
+          "location": "Port Antonio",
+          "morning": "Arrival at Norman Manley Airport or Kingston, private transfer with Delroy Taxi to Portland",
+          "afternoon": "Check into Seaview Cottage, settle in, grab a lunch at a local spot",
+          "evening": "Sunset at Folly Ruins (the haunting colonial ruins overlooking the harbor — free and often empty)",
+          "tips": "Arrive early afternoon to maximize daylight. Ask your accommodation about the 'secret lagoon' nearby that most tourists never find."
+        },
+        {
+          "day": 2,
+          "title": "Rio Grande Rafting & Hidden Falls",
+          "location": "Portland",
+          "morning": "Early morning bamboo rafting with Zion River Rafting — the first departures are quietest (8am)",
+          "afternoon": "Pack a lunch or stop at a roadside stand, explore the back roads toward Reach Falls or a lesser-known swimming hole known only to locals",
+          "evening": "Dinner at Miss P's Cook Shop near Boston Bay — the pepper shrimp is legendary, cash only",
+          "tips": "Weekday mornings mean you might have the river to yourself. Ask your raft captain about the 'blue hole' stop — they'll take you if it's safe and empty."
+        },
+        {
+          "day": 3,
+          "title": "Blue Mountains Sunrise",
+          "location": "Blue Mountains / St. Andrew",
+          "morning": "Pre-dawn pickup (4:30am) for sunrise hike with Marcus Reid — the Blue Mountains Expert",
+          "afternoon": "Return to Portland by mid-afternoon, rest, explore the town",
+          "evening": "Evening walk along Frenchman's Cove beach — free, often empty after 5pm",
+          "tips": "Bring a light jacket — the mountain temperature drops significantly. Marcus knows which coffee estate to visit for the freshest cup after the hike."
+        },
+        {
+          "day": 4,
+          "title": "Jerk Trail & Culture Day",
+          "location": "Boston Bay & Port Antonio",
+          "morning": "Visit Boston Bay jerk centers — try the pork and chicken, ask for 'mixed' for both",
+          "afternoon": "Explore Port Antonio's real town: Devon Clarke offers a Kingston Culture & Food tour, but in Portland you can do a self-guided walk of the market, port, and Folly area",
+          "evening": "Night swim at a safe, locally-known spot or simple beach bonfire if permitted",
+          "tips": "Friday or Saturday nights in Port Antonio have local dancehall sessions near the bus station — authentic, loud, and very local."
+        },
+        {
+          "day": 5,
+          "title": "Secret Cove & Departure",
+          "location": "Long Bay / Port Antonio",
+          "morning": "Final morning swim at a quiet cove near Long Bay — Seaview Cottage guests often have access to a private beach area",
+          "afternoon": "Last-minute jerk purchase for the road, depart via Delroy Taxi",
+          "tips": "Buy jerk pork 'to go' from Boston Bay — it travels better than fish. Ask Angela at Seaview Cottage to pack a breakfast for your early departure."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Day 2 morning — early 8am bamboo rafting on the Rio Grande offers the quietest, most intimate experience on the water, exactly matching the 'minimal people' request from the reel"
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Day 2 evening — Miss P's Cook Shop in Portland near Boston Bay serves the legendary pepper shrimp and brown stew, a must for authentic food that most tourists miss"
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Days 1-5 — family-run guest house above Long Bay with a sea veranda, perfect for quiet mornings and off-grid vibes, no booking sites means fewer tourists"
+        },
+        {
+          "vendorId": "marcus",
+          "reason": "Day 3 — Marcus Reid's Blue Mountains sunrise hike provides a hidden, crowd-free experience with a local who knows secret trails and coffee estates most visitors never find"
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Day 1 and Day 5 — Delroy's reliable cross-island private driver ensures stress-free arrivals and departures, with fixed prices agreed upfront, eliminating tourist transport hassles"
+        }
+      ],
+      "reel": {
+        "url": "https://vt.tiktok.com/ZS4CFS4pd/",
+        "platform": "tiktok",
+        "author": "itsbrialicia",
+        "caption": "Would definitely go again with minimal people 😭 #strauncastle #placestovisit #jamaicantiktok🇯🇲viral #traveljamaica #foryoupage",
+        "hashtags": [
+          "strauncastle",
+          "placestovisit",
+          "jamaicantiktok🇯🇲viral",
+          "traveljamaica",
+          "foryoupage"
+        ],
+        "thumbnailUrl": "https://p19-common-sign.tiktokcdn.com/tos-useast8-p-0068-tx2/owIRBoavCAAi1yAEaVwYmBtsAliEwlAAzBJpy~tplv-tiktokx-origin.image?dr=14575&x-expires=1786222800&x-signature=EWsQmg6AhjT6%2BxnEddFJpcL83SY%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T21:49:01.626Z"
+    },
+    "ai-c6a5057f": {
+      "id": "ai-c6a5057f",
+      "title": "Restorative Ocean Escape in Jamaica",
+      "days": 5,
+      "tags": [
+        "Beach",
+        "Nature",
+        "Wellness",
+        "Food",
+        "Adventure"
+      ],
+      "description": "A five-day restorative journey through Portland, Jamaica centred around ocean activities, quiet coves, fresh seafood, and sunrise wellness. Perfect for travellers seeking to reconnect with nature and themselves.",
+      "estimatedBudget": "$450-650 USD (excluding accommodation and flights)",
+      "bestFor": "Couples or solo travellers seeking a calm, nature-focused beach escape with authentic local experiences",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrival & Settling Into Portland",
+          "location": "Portland (Port Antonio)",
+          "morning": "Arrive via Montego Bay or Kingston; meet Delroy (driver) for scenic transfer to Port Antonio",
+          "afternoon": "Check into Seaview Cottage, explore Long Bay Beach, settle into your ocean-view veranda",
+          "evening": "Sunset stroll on Long Bay Beach; early dinner at a local spot",
+          "tips": "Delroy can pick you up from Mo Bay or Kingston - agree on fixed price upfront. Ask host Angela about the garden breakfast options."
+        },
+        {
+          "day": 2,
+          "title": "Surfing & Sunrise Beach Yoga",
+          "location": "Boston Bay & Long Bay",
+          "morning": "Sunrise beach yoga session on Long Bay Beach (bring your own mat or ask Seaview for options); followed by a surf lesson or independent surf at nearby Boston Bay",
+          "afternoon": "Fresh seafood lunch at Miss P's Cook Shop near Boston Bay - try the brown stew fish and pepper shrimp",
+          "evening": "Relax on your cottage veranda; optional quiet evening walk along the beach",
+          "tips": "Boston Bay is Jamaica's premier surf spot - waves are consistent. Miss P's is cash only - arrive before 2pm for the best selection. Wednesday-Sunday are busiest."
+        },
+        {
+          "day": 3,
+          "title": "Paddle Boarding & Quiet Coves",
+          "location": "Portland Coastline",
+          "morning": "Paddle boarding session at Long Bay or Frenchman's Cove - calm waters perfect for beginners",
+          "afternoon": "Explore secret coves with Asha Campbell as your guide - she'll take you to hidden swimming holes and lagoons most tourists never find",
+          "evening": "Private beach dinner - arrange with Angela at Seaview to prepare fresh local fish",
+          "tips": "Frenchman's Cove is peaceful before 10am. Asha knows the truly quiet spots - ask her about the lagoon behind Reach Falls."
+        },
+        {
+          "day": 4,
+          "title": "River Rafting & Wellness",
+          "location": "Rio Grande / Port Antonio",
+          "morning": "Early morning bamboo rafting with Zion River Rafting - quiet, meditative experience through limestone gorges with a swim stop",
+          "afternoon": "Return to Seaview for a restorative afternoon - nap in the hammock, read, or gentle swim",
+          "evening": "Final sunset at Long Bay; optional nightcap at a local spot",
+          "tips": "Zion's quiet morning trips are most restorative - request the early slot when booking. The river is peaceful and the captain tells local stories."
+        },
+        {
+          "day": 5,
+          "title": "Final Sunrise & Departure",
+          "location": "Long Bay / Transfer Out",
+          "morning": "Final sunrise beach yoga or meditation on Long Bay; breakfast from Seaview's garden",
+          "afternoon": "Departure transfer via Delroy to airport",
+          "tips": "Book morning flights if possible - the drive from Port Antonio to Mo Bay takes 2.5-3 hours. Leave with a jar of local honey or pepper sauce from a roadside stand."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Family-run guest house above Long Bay with ocean veranda and garden breakfast - perfect restorative base for the entire 5-day stay in Portland"
+        },
+        {
+          "vendorId": "asha",
+          "reason": "Asha's secret coves and hidden lagoons tour on Day 3 perfectly matches the traveller's desire for quiet coves and discovering hidden swimming holes"
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Zion's quiet morning bamboo rafting on Day 4 provides the meditative, restorative river experience away from crowds"
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Delroy handles reliable airport transfers from Montego Bay or Kingston to Port Antonio - essential for logistics on Day 1 and Day 5"
+        }
+      ],
+      "reel": {
+        "url": "",
+        "platform": "other",
+        "caption": "restorative ocean escape: surfing, sunrise beach yoga, paddle boarding, fresh seafood, quiet coves, feeling restored",
+        "hashtags": []
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T21:55:46.410Z"
+    },
+    "ai-7f022afe": {
+      "id": "ai-7f022afe",
+      "title": "Quiet Jamaica: Straun Castle & Portland's Hidden Gems",
+      "days": 4,
+      "tags": [
+        "Nature",
+        "Adventure",
+        "Food",
+        "Culture"
+      ],
+      "vibe": "Off-the-beaten-path exploration with local guides, focusing on quiet coves, hidden waterfalls, and authentic Jamaican cuisine away from tourist crowds",
+      "description": "A 4-day journey through Jamaica's quieter side, inspired by @itsbrialicia's Straun Castle reel. This itinerary prioritizes peaceful mornings, secret swimming holes, and local eateries that most tourists miss. You'll explore the lesser-known eastern coast, from historic Straun Castle in St. Thomas to the pristine beaches of Portland, with accommodations in family-run guesthouses where the owners know your name.",
+      "estimatedBudget": "$450-650 USD (excluding flights)",
+      "bestFor": "Travelers seeking authentic, crowd-free Jamaican experiences with local guides who reveal the island's hidden treasures",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrival & Explore Kingston Culture",
+          "location": "Kingston / St. Andrew",
+          "morning": "Arrive at Sangster International Airport (Montego Bay) or Norman Manley (Kingston). Meet your driver and head to Kingston.",
+          "afternoon": "Join Devon Clarke for a street food tour — eat where locals eat, from jerk pork to patties at Devon House. Visit the Bob Marley Museum if time permits.",
+          "evening": "Dinner at a local restaurant in New Kingston. Overnight at a Kingston guesthouse or head toward Portland.",
+          "tips": "Devon's tours run afternoons to evening — perfect for beating the heat. Ask him about the best patty shop in town."
+        },
+        {
+          "day": 2,
+          "title": "Straun Castle & Boston Bay",
+          "location": "St. Thomas / Portland",
+          "morning": "Early morning visit to Straun Castle (arrival by 8am to beat crowds). Explore the 18th-century Great House and grounds with minimal people. The castle offers stunning views of the south coast.",
+          "afternoon": "Drive to Boston Bay in Portland — famous for the best jerk pork in Jamaica. Lunch at Miss P's Cook Shop (roadside, cash only). Try the pepper shrimp and festival.",
+          "evening": "Head to Long Bay Beach — quieter than Seven Mile Beach. Watch the sunset from Seaview Cottage veranda. Dinner at a local spot in Port Antonio.",
+          "tips": "Straun Castle is most peaceful before 10am. Miss P's gets busy at lunch — go early or late. The road from Morant Bay to Portland is scenic but winding."
+        },
+        {
+          "day": 3,
+          "title": "Portland Hidden Gems",
+          "location": "Portland",
+          "morning": "Early morning swim at Reach Falls (less crowded than Dunn's River) or book Asha Campbell for a secret swimming hole tour. These hidden lagoons are where locals escape the tourist crowds.",
+          "afternoon": "Zion River Rafting on the Rio Grande — request a quiet morning slot. Bamboo rafting through limestone gorges is a meditative experience. Afterward, explore Port Antonio's briefly for a cool-down drink.",
+          "evening": "Dinner at a local jerk stand in Port Antonio. Overnight at Seaview Cottage —stargaze from the veranda with the sound of waves.",
+          "tips": "Reach Falls opens at 9am — arrive early for solitude. Zion Rafting is most peaceful on weekday mornings. Call ahead to confirm times."
+        },
+        {
+          "day": 4,
+          "title": "Blue Mountains & Departure",
+          "location": "St. Andrew / Departure",
+          "morning": "Early morning pick-up for a sunrise hike with Marcus Reid in the Blue Mountains. Experience the misty peaks, visit a coffee estate, and learn why Jamaican Blue Mountain coffee is world-renowned.",
+          "afternoon": "Return to your departure point (Kingston or Montego Bay). Stop for lunch at a local spot along the way. Final shopping for souvenirs at Irie Carvings & Crafts in St. Ann if heading toward the north coast.",
+          "evening": "Departure — transfer to airport with Delroy Taxi.",
+          "tips": "Blue Mountain hikes start before sunrise — worth the early wake-up for the view. Marcus includes coffee at a local estate. Delroy offers fixed prices — agree on cost before departure."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "asha",
+          "reason": "Asha Campbell's Portland Nature Guide on day 3 provides access to secret swimming holes and lagoons that tourists rarely find, matching the 'minimal people' vibe from the TikTok caption."
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Miss P's Cook Shop on day 2 near Boston Bay serves the famous pepper shrimp and brown stew that travelers 'drive across the parish for,' exactly matching the local, authentic food experience the reel implies."
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Seaview Cottage in Portland on days 2-3 offers the quiet, family-run stay with seafront veranda — the opposite of crowded resorts, aligning with the desire for minimal crowds."
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Zion River Rafting on day 3 offers quiet morning bamboo rafting trips on the Rio Grande — a peaceful, crowd-free alternative to more commercial attractions."
+        },
+        {
+          "vendorId": "devon",
+          "reason": "Devon Clarke's Kingston Culture & Food tour on day 1 provides authentic local food experiences in Kingston, perfect for arriving travelers seeking the 'real Jamaica' after landing."
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Delroy Taxi provides reliable transport between parishes — essential for this cross-island itinerary from Kingston to Portland to the Blue Mountains, with fixed prices agreed upfront."
+        },
+        {
+          "vendorId": "marcus",
+          "reason": "Marcus Reid's Blue Mountains Expert tour on day 4 offers an early morning sunrise hike through coffee estates — a peaceful, crowd-free way to experience Jamaica's mountain interior."
+        }
+      ],
+      "reel": {
+        "url": "https://vt.tiktok.com/ZS4CFS4pd/",
+        "platform": "tiktok",
+        "author": "itsbrialicia",
+        "caption": "Would definitely go again with minimal people 😭 #strauncastle #placestovisit #jamaicantiktok🇯🇲viral #traveljamaica #foryoupage",
+        "hashtags": [
+          "strauncastle",
+          "placestovisit",
+          "jamaicantiktok🇯🇲viral",
+          "traveljamaica",
+          "foryoupage"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-useast8-p-0068-tx2/owIRBoavCAAi1yAEaVwYmBtsAliEwlAAzBJpy~tplv-tiktokx-origin.image?dr=14575&x-expires=1786222800&x-signature=1jQEDq%2BdcyxPcSBCSNKwkQufuVc%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T21:58:58.371Z"
+    },
+    "ai-95168b0d": {
+      "id": "ai-95168b0d",
+      "title": "Sunsets & Secret Coves: A Jamaican Dream Itinerary",
+      "days": 5,
+      "tags": [
+        "Beach",
+        "Nature",
+        "Food",
+        "Adventure"
+      ],
+      "vibe": "Romantic, dreamy Jamaican escape focused on legendary sunsets, white sand beaches, and hidden coves away from the crowds",
+      "description": "This 5-day itinerary captures the magical, almost unreal beauty of Jamaica's western coast—famous for sunsets that rival Santorini's. You'll discover pristine beaches, cliff-jumping spots, and local eateries that most tourists miss. Ideal for couples or travelers seeking a dreamy, less crowded Jamaican experience.",
+      "estimatedBudget": "$1,200–$1,800 USD (excluding flights)",
+      "bestFor": "Honeymooners, couples, and travelers seeking romantic, uncrowded beach vibes with authentic local experiences",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrival & Sunset Introduction",
+          "location": "Montego Bay / Negril",
+          "morning": "Arrive at MBJ Airport. Meet your driver and transfer to Negril (approx. 1.5 hours). Check into your hotel and settle in.",
+          "afternoon": "Head to Seven Mile Beach for your first Jamaican beach experience. Relax on the white sand and swim in the turquoise waters.",
+          "evening": "Catch the legendary Negril sunset at the cliff edge near Rick's Cafe—order a rum punch and watch the sky transform into orange and pink hues that look almost unreal.",
+          "tips": "Arrive at Rick's Cafe by 5:30 PM for the best cliffside viewing spot. Weekday sunsets are less crowded."
+        },
+        {
+          "day": 2,
+          "title": "Beach Hopping & Local Flavors",
+          "location": "Negril / Westmoreland",
+          "morning": "Start early at Bloody Bay (north of Seven Mile), a quieter stretch with calm, crystal-clear water. Enjoy a morning swim before the crowds arrive.",
+          "afternoon": "Drive to Long Bay in Portland for a local lunch at Miss P's Cook Shop—try the brown stew chicken with festival and pepper shrimp (cash only). Explore the small fishing village nearby.",
+          "evening": "Return to Negril for a quiet dinner at a beachside jerk hut. Walk along the sand as the stars come out.",
+          "tips": "Miss P's opens around 11 AM—arrive by noon to avoid the lunch rush. The pepper shrimp is a must-order."
+        },
+        {
+          "day": 3,
+          "title": "Cliff Jumps & Hidden Coves",
+          "location": "Negril / Westmoreland",
+          "morning": "Visit the West End cliffs early—less crowded in mornings. Explore natural跳石 formations and find your perfect cliff-jumping spot (heights from 10-30 feet).",
+          "afternoon": "Head to a lesser-known cove recommended by your guide—Tanya knows the quiet spots the resorts never mention. Swim in pristine, uncrowded waters.",
+          "evening": "Watch sunset from a different vantage point—the lighthouse area offers dramatic ocean views without the crowds of Rick's.",
+          "tips": "Wear water shoes on the cliffs—rocks can be slippery. Tanya can take you to a hidden natural spring pool nearby."
+        },
+        {
+          "day": 4,
+          "title": "River Rafting & Nature",
+          "location": "Portland / St. Thomas",
+          "morning": "Drive east to Port Antonio for a morning bamboo rafting experience on the Rio Grande with Zion River Rafting. Enjoy the quiet limestone gorges and swim stops.",
+          "afternoon": "After rafting, explore the Portland area—visit Reach Falls for a hidden waterfall experience, or relax at a local jerk spot near Boston Bay.",
+          "evening": "Return to Negril for your final sunset. Choose a beachfront restaurant for a romantic dinner—fresh lobster if available.",
+          "tips": "Book the earliest rafting slot (8 AM) for the most peaceful experience. The river is calm and suitable for all skill levels."
+        },
+        {
+          "day": 5,
+          "title": "Final Morning & Departure",
+          "location": "Negril / Montego Bay",
+          "morning": "Enjoy a leisurely final morning at the beach or pool. Take a final walk along Seven Mile Beach. Do some last-minute souvenir shopping at local craft stalls.",
+          "afternoon": "Meet your driver for the transfer back to Montego Bay airport. Depart with unforgettable sunset memories.",
+          "tips": "Budget 2.5 hours for airport check-in. Stop at a duty-free shop in Mo Bay if needed."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "tanya",
+          "reason": "Tanya Brown is a Westmoreland guide who knows the quiet coves and cliff-jumping spots that most tourists never find—perfect for Day 3 when seeking uncrowded, romantic spots away from the popular resorts."
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Miss P's Cook Shop in Portland serves authentic home-style Jamaican lunches near Boston Bay—ideal for Day 2's afternoon stop, offering the brown stew and festival that locals rave about."
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Delroy provides reliable private driver service from Montego Bay to Negril and across the island—essential for Days 2-4 when moving between parishes and needing trusted transportation with fixed prices."
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Zion River Rafting offers licensed bamboo rafting on the Rio Grande with quiet morning trips—perfect for Day 4's morning activity, providing a peaceful, nature-focused experience away from crowds."
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Seaview Cottage in Portland offers a family-run guest house with sea views—ideal accommodation for a more authentic, off-the-beaten-path stay that matches the dreamy, intimate vibe of the itinerary."
+        }
+      ],
+      "reel": {
+        "url": "https://www.tiktok.com/@dreamytraveldiary/video/7636188347752287510?q=nice%20trip%20vacation&t=1786054381331",
+        "platform": "tiktok",
+        "author": "dreamytraveldiary",
+        "caption": "Have you ever seen a place where sunsets don’t look real? 😍 Santorini isn’t just an island — it’s a dream of white houses, blue domes, and endless sea. #travel #santorini #greece #vacations #honeymoontrip",
+        "hashtags": [
+          "travel",
+          "santorini",
+          "greece",
+          "vacations",
+          "honeymoontrip"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-no1a-p-0037-no/ocvfkEgIB1jgJBMLgifPAFBgziEQnpFEK47RC5~tplv-tiktokx-origin.image?dr=14575&x-expires=1786226400&x-signature=HkLKrQN7FeaC2Kgq6NbmuQBByF4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:13:46.185Z"
+    },
+    "ai-7679d998": {
+      "id": "ai-7679d998",
+      "reelDestination": "Jamaica",
+      "title": "Jamaican Sunsets & Hidden Coves: A Dreamy Romance",
+      "days": 5,
+      "tags": [
+        "Beach",
+        "Nature",
+        "Food",
+        "Wellness"
+      ],
+      "description": "Experience the dream of endless sea and sunsets that don't look real — Jamaican style. This itinerary delivers Santorini's romantic magic through Jamaica's version: pristine hidden beaches, cliff-side sunsets, and intimate local spots the resorts never mention. Think white sand, crystal bays, and that same ethereal golden-hour glow.",
+      "estimatedBudget": "$850-1200 USD per person (excluding flights)",
+      "bestFor": "Couples, honeymooners, and travelers seeking romantic, uncrowded vibes with authentic local flavor",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrival & the Quiet Coast",
+          "location": "Portland Parish",
+          "morning": "Land at Kingston's Norman Manley or Montego Bay. Meet your driver and head east to Portland — Jamaica's best-kept secret. Check into Seaview Cottage, a family-run guesthouse perched above Long Bay with a veranda over the sea.",
+          "afternoon": "Freshen up, then head to Boston Bay Beach — famous for its surf and jerk chicken. Grab lunch at Miss P's Cook Shop nearby (order the brown stew chicken with festival and pepper shrimp). Walk off lunch along the quiet eastern stretch of Long Bay.",
+          "evening": "Watch the sunset from your cottage veranda with a rum punch. The lack of crowds means you often have the whole beach to yourselves — that Santorini sunset magic, Jamaican edition.",
+          "tips": "Miss P's is cash only and closes when they sell out — arrive by 1 PM for the full menu. Ask Angela at Seaview to make you breakfast from her yard garden the next morning."
+        },
+        {
+          "day": 2,
+          "title": "Waterfalls & Secret Swimming Holes",
+          "location": "Portland — Reach Falls & Blue Lagoon",
+          "morning": "Meet Asha Campbell, your Portland Nature Guide ($75). She'll take you to Reach Falls — a series of hidden lagoons and waterfalls where the water glows emerald. Go early (8:30 AM) to beat any tour groups.",
+          "afternoon": "After working up an appetite, drive 15 minutes to the famous Blue Lagoon (yes, the Brooke Shields movie was filmed here). Swim in the deep blue depths, then stop at Wilkinson's Kitchen for authentic Jamaican lunch (call ahead — it's small).",
+          "evening": "Return to Seaview Cottage. Spend the evening on the porch, listening to the sea. If you're feeling adventurous, ask Angela to connect you with a local fisherman for a sunset boat ride along the coast.",
+          "tips": "Wear water shoes — the falls can be slippery. Bring a waterproof bag for your phone. Asha knows secret swimming holes off the main path — ask to see them."
+        },
+        {
+          "day": 3,
+          "title": "River Magic & Local Flavors",
+          "location": "Portland — Rio Grande & Boston Bay",
+          "morning": "Start early with Zion River Rafting ($65). This is bamboo rafting on the Rio Grande, but the quiet morning trips are the key — request a sunrise or 8 AM departure for that magical, misty river feeling. Your licensed captain has 20 years on the river and knows the limestone gorges intimately.",
+          "afternoon": "Back on dry land, head to Boston Bay for jerk — this is where Jamaican jerk was invented. Try the traditional pork or chicken from one of the roadside pits. Walk down to the secluded beach coves near the cliffs for a quiet swim.",
+          "evening": "Drive west along the coast toward Negril (about 2 hours) or stay in Portland for a quieter night. If you continue, arrive in Negril by late afternoon and settle into your accommodations for tomorrow's sunset.",
+          "tips": "Bring sunscreen and bug spray for the river. The raft captains are knowledgeable — ask about the history of the Rio Grande and the old-time rafters. Morning trips feel entirely private."
+        },
+        {
+          "day": 4,
+          "title": "Cliff Jumps & Sunsets",
+          "location": "Westmoreland — Negril",
+          "morning": "Sleep in, then explore Negril's quieter side. Meet Tanya Brown ($70), your West Coast guide, who knows the secret coves and cliff jump spots the resorts never mention. She'll take you to lesser-known spots away from the main Seven Mile Beach crowds.",
+          "afternoon": "Lunch at a local spot — try the fried fish and bammy. Then head to the cliffs (Ricks Cafe area but quieter alternatives) for cliff jumping and swimming in the crystal waters. Tanya knows the best entry points.",
+          "evening": "This is your Santorini sunset moment. Negril has some of the world's best sunsets — the sky literally looks unreal. Find a quiet spot on the beach or cliff and watch the sun dip into the Caribbean Sea. Toast with a Red Stripe or rum punch.",
+          "tips": "Weekday sunsets are less crowded. Tanya can take you to a private cliff spot where you'll often have the whole area to yourselves. Bring cash for beach chairs if needed."
+        },
+        {
+          "day": 5,
+          "title": "Last Light & Departure",
+          "location": "Westmoreland / Montego Bay",
+          "morning": "One final morning swim. If you're near Montego Bay, do some last-minute shopping for souvenirs. If you have time, visit Irie Carvings & Crafts in St. Ann (near Ocho Rios on the way back east, or ask your driver to stop) for hand-carved wooden keepsakes.",
+          "afternoon": "Transfer to the airport with Delroy Taxi. Look back on five days of hidden coves, quiet waterfalls, and sunsets that didn't look real — Jamaica delivered that Santorini dream with authentic local soul.",
+          "tips": "Delroy offers fixed prices agreed upfront — confirm your pickup time 24 hours in advance. If you didn't get to Irie Carvings, ask Delroy to stop at a local market for straw crafts instead."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "asha",
+          "reason": "Day 2 — Asha takes you to Reach Falls and secret lagoons, delivering the natural beauty and hidden gems vibe the reel seeks, with local timing expertise to avoid crowds."
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Day 1 — Miss P's roadside cook shop near Boston Bay provides the authentic, no-website, just-come local food experience that matches the reel's dreamy but grounded energy."
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Day 1-2 — Family-run guesthouse with veranda over the sea delivers the romantic, intimate accommodation feel of Santorini's white houses, with local breakfast included."
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Day 3 — Quiet morning bamboo rafting on the Rio Grande with a 20-year captain provides that ethereal, magical experience the reel's sunsets evoke — but on water."
+        },
+        {
+          "vendorId": "tanya",
+          "reason": "Day 4 — Tanya's secret coves and cliff jump spots deliver Negril's famous sunsets without the crowds, matching the reel's quiet luxury and uncrowded vibe."
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Cross-island transport — Reliable licensed driver with fixed prices who knows every back road, essential for connecting Portland to Negril smoothly."
+        }
+      ],
+      "vibe": "",
+      "reel": {
+        "url": "https://www.tiktok.com/@dreamytraveldiary/video/7636188347752287510?q=nice%20trip%20vacation&t=1786054381331",
+        "platform": "tiktok",
+        "author": "dreamytraveldiary",
+        "caption": "Have you ever seen a place where sunsets don’t look real? 😍 Santorini isn’t just an island — it’s a dream of white houses, blue domes, and endless sea. #travel #santorini #greece #vacations #honeymoontrip",
+        "hashtags": [
+          "travel",
+          "santorini",
+          "greece",
+          "vacations",
+          "honeymoontrip"
+        ],
+        "thumbnailUrl": "https://p19-common-sign.tiktokcdn.com/tos-no1a-p-0037-no/ocvfkEgIB1jgJBMLgifPAFBgziEQnpFEK47RC5~tplv-tiktokx-origin.image?dr=14575&x-expires=1786226400&x-signature=aoE8tPkHAyybd7FbIlyMakNmPPE%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:20:31.914Z"
+    },
+    "ai-620b1efa": {
+      "id": "ai-620b1efa",
+      "reelDestination": "Santorini, Greece",
+      "title": "Jamaican Sunset & Seaside Dreams",
+      "days": 4,
+      "tags": [
+        "Beach",
+        "Nature",
+        "Food"
+      ],
+      "description": "Romantic Jamaica itinerary featuring dreamy sunsets, white sand beaches, and intimate local experiences that capture Santorini's honeymoon magic.",
+      "estimatedBudget": "$450-650 per person",
+      "bestFor": "Couples seeking romantic beach vacations with authentic local flavor",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrival & Portland Beach Vibes",
+          "location": "Portland",
+          "morning": "Arrive in Jamaica, meet Delroy taxi to Portland",
+          "afternoon": "Check into Seaview Cottage, relax on Long Bay beach",
+          "evening": "Sunset dinner on the veranda, local rum drinks",
+          "tips": "WhatsApp Miss Angela for early check-in. Bring reef-safe sunscreen."
+        },
+        {
+          "day": 2,
+          "title": "Secret Swimming Holes & Local Flavors",
+          "location": "Portland",
+          "morning": "Explore hidden lagoons with Asha Campbell - local guide",
+          "afternoon": "Lunch at Miss P's Cook Shop - try the pepper shrimp",
+          "evening": "Evening stroll through Boston Bay, catch the last light",
+          "tips": "Asha knows secret spots tourists miss. Go early to beat crowds."
+        },
+        {
+          "day": 3,
+          "title": "River Rafting & Journey to Sunset Capital",
+          "location": "Portland to Westmoreland",
+          "morning": "Morning bamboo rafting with Zion River Rafting - peaceful limestone gorges",
+          "afternoon": "Delroy taxi to Negril (2.5 hours), check into beach area",
+          "evening": "Watch sunset at a quiet cove - Negril's famous golden glow",
+          "tips": "Request a swim stop on the raft. Bring cash for Miss P's."
+        },
+        {
+          "day": 4,
+          "title": "Cliff Jumps & Final Dreams",
+          "location": "Westmoreland",
+          "morning": "Cliff jumping with Tanya Brown - she knows the quiet spots",
+          "afternoon": "Final beach time at a secluded cove, last-minute souvenir shopping",
+          "evening": "Farewell dinner with sunset views",
+          "tips": "Tanya takes you where the resorts don't go. Negotiate prices upfront."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "tanya",
+          "reason": "Westmoreland guide for Day 4 cliff jumping and quiet coves - matches Santorini's adventurous yet romantic coastline vibes"
+        },
+        {
+          "vendorId": "asha",
+          "reason": "Portland nature guide for Day 2 secret lagoons - delivers the hidden gem, off-the-beaten-path discovery feeling"
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Authentic Portland lunch spot on Day 2 - captures the local, unpretentious, authentic food experience"
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Family-run Portland stay with sea veranda - romantic, intimate accommodation matching Santorini's boutique vibe"
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Peaceful bamboo rafting on Day 3 - delivers the dreamy, tranquil water experience of Santorini's caldera views"
+        }
+      ],
+      "vibe": "",
+      "reel": {
+        "url": "https://www.tiktok.com/@dreamytraveldiary/video/7636188347752287510?q=nice%20trip%20vacation&t=1786054381331",
+        "platform": "tiktok",
+        "author": "dreamytraveldiary",
+        "caption": "Have you ever seen a place where sunsets don’t look real? 😍 Santorini isn’t just an island — it’s a dream of white houses, blue domes, and endless sea. #travel #santorini #greece #vacations #honeymoontrip",
+        "hashtags": [
+          "travel",
+          "santorini",
+          "greece",
+          "vacations",
+          "honeymoontrip"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-no1a-p-0037-no/ocvfkEgIB1jgJBMLgifPAFBgziEQnpFEK47RC5~tplv-tiktokx-origin.image?dr=14575&x-expires=1786226400&x-signature=HkLKrQN7FeaC2Kgq6NbmuQBByF4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:24:31.456Z"
+    },
+    "ai-83d12901": {
+      "id": "ai-83d12901",
+      "reelDestination": "Santorini, Greece",
+      "title": "Jamaica Sunset Dream itinerary",
+      "days": 4,
+      "tags": [
+        "Beach",
+        "Nature",
+        "Food"
+      ],
+      "vibe": "Romantic, dreamy sunsets and serene sea views — translating Santorini's iconic aesthetic to Jamaica's authentic coastline",
+      "description": "Four days chasing Jamaica's legendary sunsets, featuring white sand beaches, cliff jumps, and intimate local dining — the honeymoon vibe delivered Jamaican-style.",
+      "estimatedBudget": "$800-1200",
+      "bestFor": "Couples, honeymooners, sunset chasers",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrive & Sunset Greeting",
+          "location": "Negril, Westmoreland",
+          "morning": "Arrive in Negril, settle into guesthouse",
+          "afternoon": "Relax at Seven Mile Beach, swim in turquoise waters",
+          "evening": "Watch the famous Negril sunset from the beach — locals gather nightly for the show",
+          "tips": "Arrive by 2pm to maximize beach time; bring cash for beach vendors"
+        },
+        {
+          "day": 2,
+          "title": "Cliffs & Coves Adventure",
+          "location": "Negril, Westmoreland",
+          "morning": "Morning cliff jumping at Rick's Cafe (arrive early to beat crowds)",
+          "afternoon": "Lunch at local jerk spot, explore Westmoreland coastline",
+          "evening": "Sunset drinks at a quiet beach bar, intimate dinner on the sand",
+          "tips": "Weekday mornings = fewer tourists at popular cliffs"
+        },
+        {
+          "day": 3,
+          "title": "Portland Nature Escape",
+          "location": "Portland, St. Thomas",
+          "morning": "Drive east to Boston Bay, try the famous pepper shrimp",
+          "afternoon": "Swim at Reach Falls or Frenchman's Cove — hidden lagoons",
+          "evening": "Sunset at Portland coastline, dinner at Miss P's Cook Shop",
+          "tips": "Portland is uncrowded, perfect for that quiet dream vibe; pre-book Miss P's for dinner"
+        },
+        {
+          "day": 4,
+          "title": "Blue Mountain Sunrise",
+          "location": "Blue Mountains, St. Andrew",
+          "morning": "Pre-dawn hike or drive up for sunrise over the island",
+          "afternoon": "Tour a coffee farm, sip Blue Mountain coffee",
+          "evening": "Departure or extend stay — final sunset at the coast",
+          "tips": "Bring a light jacket for the mountain; sunrise is misty and ethereal"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "tanya",
+          "reason": "Tanya specializes in Negril sunsets and quiet coves — perfect for Day 1-2 to access hidden spots the resorts don't mention, delivering that intimate Santorini-like sunset experience"
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Miss P's in Portland serves authentic roadside Jamaican lunch on Day 3 — the local flavor that grounds the dreamy itinerary in real Jamaican culture"
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Seaview Cottage in Portland offers the romantic, veranda-over-the-sea stay that mirrors Santorini's white-and-blue aesthetic with authentic Jamaican hospitality"
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Delroy handles the cross-island transport from Negril to Portland — reliable driver who knows the back roads, keeping the journey smooth between destinations"
+        },
+        {
+          "vendorId": "asha",
+          "reason": "Asha guides Portland's secret swimming holes and lagoons on Day 3 — those hidden spots that give the reel's dreamy, off-the-beaten-path energy"
+        }
+      ],
+      "reel": {
+        "url": "https://www.tiktok.com/@dreamytraveldiary/video/7636188347752287510?q=nice%20trip%20vacation&t=1786054381331",
+        "platform": "tiktok",
+        "author": "dreamytraveldiary",
+        "caption": "Have you ever seen a place where sunsets don’t look real? 😍 Santorini isn’t just an island — it’s a dream of white houses, blue domes, and endless sea. #travel #santorini #greece #vacations #honeymoontrip",
+        "hashtags": [
+          "travel",
+          "santorini",
+          "greece",
+          "vacations",
+          "honeymoontrip"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-no1a-p-0037-no/ocvfkEgIB1jgJBMLgifPAFBgziEQnpFEK47RC5~tplv-tiktokx-origin.image?dr=14575&x-expires=1786226400&x-signature=HkLKrQN7FeaC2Kgq6NbmuQBByF4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:26:04.448Z"
+    },
+    "ai-af3a0666": {
+      "id": "ai-af3a0666",
+      "reelDestination": "Santorini, Greece",
+      "title": "Santorini Dream Escape",
+      "days": 4,
+      "tags": [
+        "Beach",
+        "Culture",
+        "Food",
+        "Nature"
+      ],
+      "vibe": "Romantic sunset paradise with white-washed villages and volcanic beaches",
+      "description": "Four days in Santorini exploring iconic blue domes, volcanic beaches, ancient ruins, and world-famous sunsets",
+      "estimatedBudget": "$1,500-$2,500 for 4 days",
+      "bestFor": "Honeymoon couples and romantic getaways",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Fira Discovery",
+          "location": "Fira",
+          "coords": {
+            "latitude": 36.4167,
+            "longitude": 25.4314
+          },
+          "morning": "Explore Fira town, main square, Cathedral of Saint John",
+          "afternoon": "Lunch at caldera-view taverna, visit Museum of Prehistoric Thira",
+          "evening": "Stroll to Imerovigli for sunset views, dinner in Fira",
+          "tips": "Book caldera-view hotels early; wear comfortable walking shoes on cobblestones"
+        },
+        {
+          "day": 2,
+          "title": "Oia Iconic Views",
+          "location": "Oia",
+          "coords": {
+            "latitude": 36.4618,
+            "longitude": 25.3753
+          },
+          "morning": "Arrive early to beat crowds, photograph blue domes at Castle of Oia",
+          "afternoon": "Lunch at AMMOUSE restaurant, explore boutique shops",
+          "evening": "Famous Oia sunset from ruins, dinner at candlelit taverna",
+          "tips": "Avoid weekends for fewer crowds; parking is limited, park outside and walk in"
+        },
+        {
+          "day": 3,
+          "title": "Volcanic Beaches & Wine",
+          "location": "Red Beach & Ancient Akrotiri",
+          "coords": {
+            "latitude": 36.4628,
+            "longitude": 25.3753
+          },
+          "morning": "Visit Red Beach early, swim at White Beach",
+          "afternoon": "Explore ancient Akrotiri ruins, wine tasting at Santo Wines",
+          "evening": "Dinner at Perissa black sand beach taverna, beach walk",
+          "tips": "Bring water shoes for rocky volcanic beaches; book wine tastings ahead"
+        },
+        {
+          "day": 4,
+          "title": "Imerovigli & Farewell",
+          "location": "Imerovigli",
+          "coords": {
+            "latitude": 36.4328,
+            "longitude": 25.422
+          },
+          "morning": "Hike from Fira to Imerovigli along caldera edge path",
+          "afternoon": "Swim at Vlychada beach, visit Orthodox Metropolitan Cathedral",
+          "evening": "Final sunset dinner in Imerovigli, private caldera-view",
+          "tips": "Start hikes early to avoid heat; book sunset restaurant reservations weeks ahead"
+        }
+      ],
+      "vendorMatches": [],
+      "reel": {
+        "url": "https://www.tiktok.com/@dreamytraveldiary/video/7636188347752287510?q=nice%20trip%20vacation&t=1786054381331",
+        "platform": "tiktok",
+        "author": "dreamytraveldiary",
+        "caption": "Have you ever seen a place where sunsets don’t look real? 😍 Santorini isn’t just an island — it’s a dream of white houses, blue domes, and endless sea. #travel #santorini #greece #vacations #honeymoontrip",
+        "hashtags": [
+          "travel",
+          "santorini",
+          "greece",
+          "vacations",
+          "honeymoontrip"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-no1a-p-0037-no/ocvfkEgIB1jgJBMLgifPAFBgziEQnpFEK47RC5~tplv-tiktokx-origin.image?dr=14575&x-expires=1786226400&x-signature=HkLKrQN7FeaC2Kgq6NbmuQBByF4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:29:14.021Z"
+    },
+    "ai-1d93dc7e": {
+      "id": "ai-1d93dc7e",
+      "reelDestination": "Jamaica",
+      "title": "Quiet Jamaica: Hidden Gems & Local Vibes",
+      "days": 4,
+      "tags": [
+        "Nature",
+        "Beach",
+        "Adventure",
+        "Food",
+        "Culture"
+      ],
+      "vibe": "Off-the-beaten-path Jamaica with minimal crowds, focusing on authentic local experiences in peaceful Portland parish",
+      "description": "A crowd-avoiding Jamaican adventure through quiet beaches, hidden waterfalls, and local eats in lesser-known parishes.",
+      "estimatedBudget": "$800-1200 USD for 4 days (excluding flights)",
+      "bestFor": "Travellers seeking authentic, uncrowded Jamaican experiences away from resort areas",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrive & Explore Portland",
+          "location": "Portland Parish",
+          "coords": {
+            "latitude": 18.0753,
+            "longitude": -76.5364
+          },
+          "morning": "Arrive in Kingston, meet driver, head to Portland",
+          "afternoon": "Check into Seaview Cottage, explore Long Bay Beach",
+          "evening": "Dinner at Miss P's Cook Shop - brown stew chicken & festival",
+          "tips": "Ask host for secret swimming spots locals only know"
+        },
+        {
+          "day": 2,
+          "title": "Waterfalls & River Rafting",
+          "location": "Rio Grande, Portland",
+          "coords": {
+            "latitude": 18.0825,
+            "longitude": -76.5892
+          },
+          "morning": "Early bamboo rafting with Zion River Rafting - peaceful morning",
+          "afternoon": "Explore nearby waterfalls with Asha Campbell guide",
+          "evening": "Sunset at Boston Bay, grab jerk pork from roadside vendors",
+          "tips": "Book rafting for 7am to beat any crowds"
+        },
+        {
+          "day": 3,
+          "title": "Local Culture & Hidden Coves",
+          "location": "Portland & St. Thomas",
+          "coords": {
+            "latitude": 18.0899,
+            "longitude": -76.5182
+          },
+          "morning": "Hike to Reach Falls - less crowded than Dunn's River",
+          "afternoon": "Lunch at a local cook shop, visit hidden coves near Port Antonio",
+          "evening": "Quiet evening on cottage veranda, stargazing",
+          "tips": "Ask locals for the 'Frenchman's Cove' alternative spots"
+        },
+        {
+          "day": 4,
+          "title": "Departure",
+          "location": "Portland to Kingston",
+          "coords": {
+            "latitude": 17.9977,
+            "longitude": -76.7936
+          },
+          "morning": "Breakfast from garden, last-minute beach walk",
+          "afternoon": "Transfer to Kingston airport via scenic route",
+          "evening": "Departure",
+          "tips": "Stop at a local fruit stand for fresh mango and pineapple"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Day 1-3: Family-run guest house in Portland with sea veranda - perfect quiet base for crowd-avoiding itinerary"
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Day 1 & 3: Legendary roadside cook shop in Portland serving authentic brown stew and festival - a must for foodies seeking local eats"
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Day 2: Early morning bamboo rafting on Rio Grande - peaceful, uncrowded experience matching the 'minimal people' vibe"
+        },
+        {
+          "vendorId": "asha",
+          "reason": "Day 2: Portland nature guide to hidden waterfalls and secret swimming holes away from tourist crowds"
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Day 1 & 4: Reliable private driver from Mo Bay area to Portland, fixed prices, knows back roads to avoid crowds"
+        }
+      ],
+      "reel": {
+        "url": "https://vt.tiktok.com/ZS4CFS4pd/",
+        "platform": "tiktok",
+        "author": "itsbrialicia",
+        "caption": "Would definitely go again with minimal people 😭 #strauncastle #placestovisit #jamaicantiktok🇯🇲viral #traveljamaica #foryoupage",
+        "hashtags": [
+          "strauncastle",
+          "placestovisit",
+          "jamaicantiktok🇯🇲viral",
+          "traveljamaica",
+          "foryoupage"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-useast8-p-0068-tx2/owIRBoavCAAi1yAEaVwYmBtsAliEwlAAzBJpy~tplv-tiktokx-origin.image?dr=14575&x-expires=1786226400&x-signature=Pe1RM8ESU4tm5gx0ma8Tt3bq%2BMg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:30:41.707Z"
+    },
+    "ai-19be5892": {
+      "id": "ai-19be5892",
+      "reelDestination": "Zanzibar, Tanzania",
+      "title": "Zanzibar Paradise Escape",
+      "days": 4,
+      "tags": [
+        "Beach",
+        "Nature",
+        "Culture",
+        "Food"
+      ],
+      "description": "White sand beaches, turquoise waters, and Stone Town's Swahili heritage await in this Tanzanian island paradise.",
+      "estimatedBudget": "$80-150/day",
+      "bestFor": "Beach lovers, culture seekers, and honeymooners",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Stone Town Discovery",
+          "location": "Stone Town, Zanzibar",
+          "coords": {
+            "latitude": -6.1621,
+            "longitude": 39.1986
+          },
+          "morning": "Explore Stone Town's narrow lanes, visit Old Fort and Forodhani Gardens",
+          "afternoon": "Lunch at Forodhani Gardens seafood market, tour House of Wonders",
+          "evening": "Sunset dinner at a rooftop restaurant with Swahili cuisine",
+          "tips": "Wear comfortable shoes for cobblestones; negotiate prices at Darajani Market"
+        },
+        {
+          "day": 2,
+          "title": "Northern Beaches Paradise",
+          "location": "Nungwi, Zanzibar",
+          "coords": {
+            "latitude": -5.7265,
+            "longitude": 39.2974
+          },
+          "morning": "Relax on Nungwi's white sand beach, swim in crystal clear waters",
+          "afternoon": "Visit Nungwi Natural Aquarium, try snorkeling or a sunset dhow cruise",
+          "evening": "Dinner at a beachfront restaurant, experience full moon parties at nearby Kendwa",
+          "tips": "Book sunset dhow cruises in advance during peak season"
+        },
+        {
+          "day": 3,
+          "title": "East Coast Kitesurfing & Chill",
+          "location": "Paje, Zanzibar",
+          "coords": {
+            "latitude": -6.2256,
+            "longitude": 39.5302
+          },
+          "morning": "Morning beach walk or kitesurfing lesson in Paje's steady winds",
+          "afternoon": "Lunch at a beach café, swim in shallow turquoise lagoon",
+          "evening": "Watch sunset from a beach bar, enjoy live music at local venues",
+          "tips": "Paje is windiest from June-September; great for kitesurfing beginners"
+        },
+        {
+          "day": 4,
+          "title": "Spice Tour & Cultural Immersion",
+          "location": "Zanzibar Central",
+          "coords": {
+            "latitude": -6.2,
+            "longitude": 39.35
+          },
+          "morning": "Join a spice tour to learn about cloves, cinnamon, and vanilla farms",
+          "afternoon": "Visit a traditional Swahili village, enjoy a home-cooked Swahili lunch",
+          "evening": "Final evening stroll through Stone Town, shop for souvenirs at local markets",
+          "tips": "Bring cash; many small vendors don't accept cards"
+        }
+      ],
+      "vendorMatches": [],
+      "vibe": "",
+      "reel": {
+        "url": "https://www.tiktok.com/@worldwideglobally/video/7609305740863425795?is_from_webapp=1&sender_device=pc&web_id=7660563858612962837",
+        "platform": "tiktok",
+        "author": "worldwideglobally",
+        "caption": "This is Zanzibar 🇹🇿  Coolest places to visit Paradise on earth Top travel destinations Travel Beautiful countries  Travel inspiration Holiday ideas Beautiful nature  #paradise #zanzibar #travel #holidays #fyp",
+        "hashtags": [
+          "paradise",
+          "zanzibar",
+          "travel",
+          "holidays",
+          "fyp"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-no1a-p-0037-no/oY9mDfnEEE4kQoXZiApgFCqzIeRaAAFGEFhAF1~tplv-tiktokx-origin.image?dr=14575&x-expires=1786226400&x-signature=4dQn75zLBhMfLWavdBFeo%2F%2BZGFw%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:43:05.756Z"
+    },
+    "ai-3618fe5e": {
+      "id": "ai-3618fe5e",
+      "title": "Jamaica's Quiet Coast: Jerk, Falls & Hidden Beaches",
+      "destinationAirport": "KIN",
+      "days": 4,
+      "tags": [
+        "Nature",
+        "Food",
+        "Beach"
+      ],
+      "description": "Four days in Portland parish exploring secluded waterfalls, beach coves, and the best jerk in Jamaica away from crowds.",
+      "estimatedBudget": "$600-800 USD",
+      "bestFor": "Travellers seeking authentic Jamaica off the tourist radar",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrive & Hunt for Jerk",
+          "location": "Portland",
+          "coords": {
+            "latitude": 18.17,
+            "longitude": -76.45
+          },
+          "morning": "Land in Kingston, meet Delroy for private drive to Portland",
+          "afternoon": "Check into Seaview Cottage, settle into your sea-view veranda",
+          "evening": "Hit Boston Bay for legendary jerk pork at the roadside pits—ask for extra scotch bonnet",
+          "tips": "Cash is king in Portland. Stock up at the Port Antonio market."
+        },
+        {
+          "day": 2,
+          "title": "Waterfall Chasing with a Local",
+          "location": "Portland",
+          "coords": {
+            "latitude": 18.08,
+            "longitude": -76.62
+          },
+          "morning": "Meet Asha early for secret waterfalls, lagoons, and swimming holes only locals know",
+          "afternoon": "Picnic lunch by a cascade—Asha knows the quiet spots tourists miss",
+          "evening": "Back to Seaview Cottage for sunset on your veranda, fresh seafood dinner nearby",
+          "tips": "Wear water shoes. Bring a dry bag for your phone."
+        },
+        {
+          "day": 3,
+          "title": "Rivers & Reefs",
+          "location": "Portland",
+          "coords": {
+            "latitude": 18.17,
+            "longitude": -76.5
+          },
+          "morning": "Zion River Rafting—quiet bamboo raft down the Rio Grande with a 20-year captain",
+          "afternoon": "Afternoon swim at Frenchman's Cove or Long Bay—soft sand, few crowds",
+          "evening": "Home-style dinner at Miss P's Cook Shop—brown stew chicken, festival, pepper shrimp",
+          "tips": "Rafting is peaceful, not thrilling. Perfect for quiet seekers."
+        },
+        {
+          "day": 4,
+          "title": "One Last Beach Morning",
+          "location": "Portland",
+          "coords": {
+            "latitude": 18.17,
+            "longitude": -76.45
+          },
+          "morning": "Slow morning on Long Bay beach—walk the shore, swim in crystal water",
+          "afternoon": "Depart: Delroy drives you back to Kingston airport",
+          "evening": "",
+          "tips": "Request early-morning pickup for KIN if afternoon flight."
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "asha",
+          "reason": "Day 2: Asha takes you to hidden waterfalls and lagoons in Portland—the exact nature experience the traveller craves"
+        },
+        {
+          "vendorId": "miss-p-cookshop",
+          "reason": "Day 3 evening: Miss P's roadside cook shop serves the jerk and home-style plates the traveller dreams of"
+        },
+        {
+          "vendorId": "seaview-cottage",
+          "reason": "Days 1-3: Family-run guesthouse above Long Bay delivers the quiet beach vibe with a veranda over the sea"
+        },
+        {
+          "vendorId": "zion-river-rafting",
+          "reason": "Day 3 morning: Licensed bamboo raft captain offers peaceful Rio Grande rafting matching the traveller's nature interest"
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Day 1 arrival & Day 4 departure: Reliable private driver handles the Kingston-to-Port Antonio route stress-free"
+        }
+      ],
+      "vibe": "",
+      "reel": {
+        "url": "",
+        "platform": "other",
+        "caption": "quiet beaches, jerk food, waterfalls",
+        "hashtags": []
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T22:58:24.432Z"
+    },
+    "ai-905191c3": {
+      "id": "ai-905191c3",
+      "reelDestination": "Negril, Jamaica",
+      "destinationAirport": "MBJ",
+      "title": "Jamaican Cliffside Escape in Negril",
+      "days": 4,
+      "tags": [
+        "Beach",
+        "Nature",
+        "Food",
+        "Adventure",
+        "Wellness"
+      ],
+      "description": "Luxury escape on Negril's Emerald Coast cliffs with Seven Mile Beach, sunset cliffs, and authentic Jamaican culture.",
+      "estimatedBudget": "$1,800-$2,500 per person (excl. flights)",
+      "bestFor": "Couples seeking romance, luxury travelers, beach lovers",
+      "schedule": [
+        {
+          "day": 1,
+          "title": "Arrival & Resort Chill",
+          "location": "Couples Swept Away, Negril",
+          "coords": {
+            "latitude": 18.2759,
+            "longitude": -78.3486
+          },
+          "morning": "Arrive at MBJ, private transfer to resort",
+          "afternoon": "Check-in, explore resort grounds, settle into cliffside suite",
+          "evening": "Sunset dinner at resort terrace, live music",
+          "tips": "Book airport transfer in advance via Delroy Taxi; request oceanview room"
+        },
+        {
+          "day": 2,
+          "title": "Seven Mile Beach & Cliffs",
+          "location": "Seven Mile Beach, Negril",
+          "coords": {
+            "latitude": 18.2805,
+            "longitude": -78.357
+          },
+          "morning": "Breakfast, morning swim at Seven Mile Beach",
+          "afternoon": "Lunch atsungarden Restaurant, cliff jumping at Ricks Cafe",
+          "evening": "Front row sunset at Ricks Cafe, dinner at resort",
+          "tips": "Ricks Cafe famous for cliff divers; bring cash for drinks"
+        },
+        {
+          "day": 3,
+          "title": "Local Culture & Adventure",
+          "location": "Negril & Westmoreland",
+          "coords": {
+            "latitude": 18.26,
+            "longitude": -78.4
+          },
+          "morning": "Guided beach crawl with Tanya from Westmoreland, quiet coves",
+          "afternoon": "Lunch at local jerk hut, visit Mayfield Falls for natural spa",
+          "evening": "Romantic beachside dinner, bonfire on sand",
+          "tips": "Mayfield Falls has 21 natural pools; wear water shoes"
+        },
+        {
+          "day": 4,
+          "title": "Departure",
+          "location": "Negril to MBJ",
+          "coords": {
+            "latitude": 18.2759,
+            "longitude": -78.3486
+          },
+          "morning": "Last morning swim, late checkout, brunch",
+          "afternoon": "Last-minute shopping for souvenirs, depart for airport",
+          "evening": "Flight home",
+          "tips": "Leave 3 hours before flight; MBJ security can be slow"
+        }
+      ],
+      "vendorMatches": [
+        {
+          "vendorId": "tanya",
+          "reason": "Perfect for Day 3 - Tanya specializes in Negril sunsets, cliff jumps, and hidden coves the resorts don't mention, matching the off-the-beaten-path vibe."
+        },
+        {
+          "vendorId": "delroy-taxi",
+          "reason": "Day 1 & 4 - Delroy provides reliable private transfers from MBJ to Negril with fixed prices, essential for seamless arrival and departure."
+        }
+      ],
+      "vibe": "",
+      "reel": {
+        "url": "https://www.tiktok.com/@lawrencew93x/video/7584930526469950742?q=nice%20trip%20vacation&t=1786054381331",
+        "platform": "tiktok",
+        "author": "lawrencew93x",
+        "caption": "Jamaica! 🇯🇲 Tag someone you want to visit with 🌞  @couplesresorts  couplesresorts Jamaica 🇯🇲 📍 A romantic paradise perched on the cliffs of Jamaica’s stunning Emerald Coast. With breathtaking ocean views, world-class dining, and exceptional service, this all-inclusive resort is the ultimate getaway. 🌿🌊 📌 Tap SAVE to bookmark this dream destination! Would you visit Jamaica? 💬  #Jamaica #LuxuryTravel #TropicalEscape #paradise",
+        "hashtags": [
+          "Jamaica",
+          "LuxuryTravel",
+          "TropicalEscape",
+          "paradise"
+        ],
+        "thumbnailUrl": "https://p16-common-sign.tiktokcdn.com/tos-no1a-p-0037-no/oERoyIBIB96sYAF0wifiAdI0Oiuss0CC2zOI3D~tplv-tiktokx-origin.image?dr=14575&x-expires=1786230000&x-signature=nid2%2F0Is5ZeNMdwYDZZNNAufRU8%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my"
+      },
+      "generator": "minimax",
+      "createdAt": "2026-08-06T23:00:18.465Z"
+    }
+  },
+  "vendors": {
+    "marcus": {
+      "id": "marcus",
+      "name": "Marcus Reid",
+      "type": "guide",
+      "specialty": "Blue Mountains Expert",
+      "parish": "St. Andrew",
+      "bio": "Born in the Blue Mountains. Sunrise hikes, coffee estates, and stories your guidebook skipped.",
+      "priceFrom": 85,
+      "whatsapp": "+18765550101",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
+      "rating": 4.9,
+      "reviews": 218,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "asha": {
+      "id": "asha",
+      "name": "Asha Campbell",
+      "type": "guide",
+      "specialty": "Portland Nature Guide",
+      "parish": "Portland",
+      "bio": "Waterfalls, lagoons, and secret swimming holes. I'll show you Portland the way locals live it.",
+      "priceFrom": 75,
+      "whatsapp": "+18765550102",
+      "avatar": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&q=80",
+      "rating": 5,
+      "reviews": 146,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "devon": {
+      "id": "devon",
+      "name": "Devon Clarke",
+      "type": "guide",
+      "specialty": "Kingston Culture & Food",
+      "parish": "Kingston",
+      "bio": "Street food, dancehall history, and the real Kingston after dark. Eat where we eat.",
+      "priceFrom": 60,
+      "whatsapp": "+18765550103",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80",
+      "rating": 4.8,
+      "reviews": 302,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "tanya": {
+      "id": "tanya",
+      "name": "Tanya Brown",
+      "type": "guide",
+      "specialty": "West Coast Beaches",
+      "parish": "Westmoreland",
+      "bio": "Negril sunsets, cliff jumps, and the quiet coves the resorts never mention.",
+      "priceFrom": 70,
+      "whatsapp": "+18765550104",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80",
+      "rating": 4.9,
+      "reviews": 189,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "miss-p-cookshop": {
+      "id": "miss-p-cookshop",
+      "name": "Miss P's Cook Shop",
+      "type": "food",
+      "specialty": "Home-style Jamaican lunches",
+      "parish": "Portland",
+      "bio": "Roadside cook shop near Boston Bay. Brown stew, festival, and the pepper shrimp people drive across the parish for. Cash only, no website — just come.",
+      "priceFrom": 8,
+      "whatsapp": "+18765550110",
+      "rating": 4.9,
+      "reviews": 87,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "delroy-taxi": {
+      "id": "delroy-taxi",
+      "name": "Delroy Airport & Island Runs",
+      "type": "transport",
+      "specialty": "Private driver — airport pickups and cross-island routes",
+      "parish": "St. James",
+      "bio": "Reliable, licensed, knows every back road between Mo Bay and Port Antonio. Fixed prices agreed up front.",
+      "priceFrom": 40,
+      "whatsapp": "+18765550111",
+      "rating": 4.8,
+      "reviews": 134,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "seaview-cottage": {
+      "id": "seaview-cottage",
+      "name": "Seaview Cottage",
+      "type": "stay",
+      "specialty": "Two-room guest house above Long Bay",
+      "parish": "Portland",
+      "bio": "Family-run guest house with a veranda over the sea. Breakfast from the yard garden. No booking site — WhatsApp Miss Angela directly.",
+      "priceFrom": 55,
+      "whatsapp": "+18765550112",
+      "rating": 4.9,
+      "reviews": 41,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "irie-crafts": {
+      "id": "irie-crafts",
+      "name": "Irie Carvings & Crafts",
+      "type": "craft",
+      "specialty": "Hand-carved woodwork and straw craft",
+      "parish": "St. Ann",
+      "bio": "Third-generation carver near Ocho Rios. Everything made on the spot — watch it happen.",
+      "priceFrom": 15,
+      "whatsapp": "+18765550113",
+      "rating": 4.7,
+      "reviews": 29,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    },
+    "zion-river-rafting": {
+      "id": "zion-river-rafting",
+      "name": "Zion River Rafting",
+      "type": "attraction",
+      "specialty": "Bamboo rafting on the Rio Grande",
+      "parish": "Portland",
+      "bio": "Licensed raft captain, 20 years on the river. Quiet mornings, limestone gorges, swim stops on request.",
+      "priceFrom": 65,
+      "whatsapp": "+18765550114",
+      "rating": 4.9,
+      "reviews": 96,
+      "verified": true,
+      "sample": true,
+      "createdAt": "2026-08-06T12:00:00.000Z"
+    }
+  },
+  "leads": [
+    {
+      "id": "lead-ddfe63d6",
+      "vendorId": "zion-river-rafting",
+      "contact": "traveller@example.com",
+      "message": "Interested in day 2 of my plan!",
+      "itineraryId": "ai-a8ba7a40",
+      "createdAt": "2026-08-06T21:49:01.638Z"
+    },
+    {
+      "id": "lead-1370a49f",
+      "vendorId": "asha",
+      "contact": "traveller@example.com",
+      "message": "Interested in day 2 of my plan!",
+      "itineraryId": "ai-7f022afe",
+      "createdAt": "2026-08-06T21:58:58.386Z"
+    },
+    {
+      "id": "lead-2f7cf1bd",
+      "vendorId": "tanya",
+      "contact": "demo@kairi.app",
+      "message": "Hi! Found you on Kairi and I would love to book.",
+      "itineraryId": "ai-905191c3",
+      "createdAt": "2026-08-06T23:00:53.048Z"
+    },
+    {
+      "id": "lead-99c250b2",
+      "vendorId": "tanya",
+      "itineraryId": "ai-905191c3",
+      "name": "Amara Chen",
+      "contact": "demo@kairi.app",
+      "message": "Trip confirmed via Kairi — Jamaican Cliffside Escape in Negril (2026-08-28 to 2026-09-01). Perfect for Day 3 - Tanya specializes in Negril sunsets, cliff jumps, and hidden coves the resorts don't mention, matching the off-the-beaten-path vibe.",
+      "createdAt": "2026-08-07T17:13:35.657Z"
+    },
+    {
+      "id": "lead-d177ef7c",
+      "vendorId": "delroy-taxi",
+      "itineraryId": "ai-905191c3",
+      "name": "Amara Chen",
+      "contact": "demo@kairi.app",
+      "message": "Trip confirmed via Kairi — Jamaican Cliffside Escape in Negril (2026-08-28 to 2026-09-01). Day 1 & 4 - Delroy provides reliable private transfers from MBJ to Negril with fixed prices, essential for seamless arrival and departure.",
+      "createdAt": "2026-08-07T17:13:35.658Z"
+    }
+  ],
+  "trips": {
+    "trip-e3f84661": {
+      "id": "trip-e3f84661",
+      "itineraryId": "ai-905191c3",
+      "passenger": "Amara Chen",
+      "email": "demo@kairi.app",
+      "origin": "JFK",
+      "departDate": "2026-08-28",
+      "returnDate": "2026-09-01",
+      "lines": [
+        {
+          "kind": "note",
+          "label": "Flight JFK → MBJ",
+          "detail": "Auto-booking not configured — use the Flights search link",
+          "amount": null,
+          "currency": "USD"
+        },
+        {
+          "kind": "vendor",
+          "label": "Tanya Brown",
+          "detail": "West Coast Beaches · booked, awaiting WhatsApp confirmation",
+          "amount": 70,
+          "currency": "USD"
+        },
+        {
+          "kind": "vendor",
+          "label": "Delroy Airport & Island Runs",
+          "detail": "Private driver — airport pickups and cross-island routes · booked, awaiting WhatsApp confirmation",
+          "amount": 40,
+          "currency": "USD"
+        }
+      ],
+      "totalAmount": 110,
+      "totalCurrency": "USD",
+      "status": "confirmed",
+      "sandbox": true,
+      "createdAt": "2026-08-07T17:13:35.659Z"
+    }
+  }
+}
